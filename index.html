@@ -245,9 +245,9 @@
       <div>
         <p class="kicker">Crispy food · Tiny grocery bill</p>
         <h1>Restaurant-crisp dinners, <em>under $3.50</em> a plate.</h1>
-        <p class="lede">One hundred nineteen tested air fryer recipes built around one cheap weekly basket — frozen chicken, potatoes, eggs, and whatever veg is on sale. No deep fryer, no $18 takeout, no sad soggy fries.</p>
+        <p class="lede">One hundred twenty-six tested air fryer recipes built around one cheap weekly basket — frozen chicken, potatoes, eggs, and whatever veg is on sale. No deep fryer, no $18 takeout, no sad soggy fries.</p>
         <div class="hero-stats" aria-label="Site highlights">
-          <div class="stat"><b>119</b><span>Launch recipes</span></div>
+          <div class="stat"><b>126</b><span>Launch recipes</span></div>
           <div class="stat"><b>8–25 min</b><span>Cook time range</span></div>
           <div class="stat"><b>$0.70–$3.40</b><span>Cost per serving*</span></div>
           <div class="stat"><b>400°F</b><span>Does most of the work</span></div>
@@ -434,7 +434,7 @@
     <details><summary>Why isn't my food crispy?</summary><p>Almost always one of three things: the basket was crowded, the food was wet (pat it dry!), or there was no oil at all. A light spray matters — air alone can't brown a dry coating.</p></details>
     <details><summary>Are these costs real?</summary><p>They're careful estimates from typical U.S. supermarket shelf prices (store brands, family packs), calculated per serving in November 2026. Salmon and fish swing the most by region and season — when they're pricey, swap in the chicken or chickpea recipes that week.</p></details>
     <details><summary>What's in the printable bundle?</summary><p>Every recipe in the bundle, formatted one page per recipe for printing. The full bundle covers all 35 recipes for $12 — that's $0.34 a recipe. The free cheat sheet has times and temps for the foods you cook most.</p></details>
-    <details><summary>What's the pilot plan for this site?</summary><p>The pilot launched with seven recipes and now has one hundred nineteen. Each week adds 3–4 new ones built on the same overlapping basket, and the cheapest performers stay pinned at the top. If a recipe costs more than $3.50 a serving, it doesn't make the cut.</p></details>
+    <details><summary>What's the pilot plan for this site?</summary><p>The pilot launched with seven recipes and now has one hundred twenty-six. Each week adds 3–4 new ones built on the same overlapping basket, and the cheapest performers stay pinned at the top. If a recipe costs more than $3.50 a serving, it doesn't make the cut.</p></details>
   </section>
 </main>
 
@@ -3182,8 +3182,153 @@ var RECIPES = [
       "Drizzle with balsamic glaze and rest 2 minutes."
     ],
     tip:"<b>Budget tip:</b> Pound the thick end flat first — even thickness is what keeps stuffed chicken juicy instead of dry."
+  },
+  {
+    id:"capresebites", title:"Air Fryer Caprese Bites", cat:"veggie", img:"images/img-120.webp",
+    alt:"Caprese bites in a row, one cut open showing melted mozzarella and tomato",
+    desc:"Fresh mozzarella, tomato, and basil in a crisp bite — caprese flavor, no fork needed. About $0.90 a serving (estimated).",
+    time:10, cook:7, temp:"375°F", cost:0.9, cal:180, calEst:true, servings:4, badge:"Party bite",
+    ingredients:[
+            {n:"Fresh mozzarella balls", q:8, u:"oz", price:1.5},
+            {n:"Cherry tomatoes, halved", q:1, u:"cup", price:0.75},
+            {n:"Fresh basil leaves", q:0.25, u:"cup", price:0.5},
+            {n:"Balsamic glaze", q:2, u:"tbsp", price:0.25},
+            {n:"Panko breadcrumbs", q:0.25, u:"cup", price:0.25},
+            {n:"Egg, beaten", q:1, u:"", price:0.25}
+    ],
+    steps:[
+      "Wrap each mozzarella ball with a basil leaf and a tomato half, securing with a toothpick.",
+      "Dip each bite in beaten egg, then roll in panko.",
+      "Arrange in a single layer in the air fryer basket.",
+      "Air fry at 375°F for 6–8 minutes until golden and crisp.",
+      "Drizzle with balsamic glaze and serve warm."
+    ],
+    tip:"<b>Budget tip:</b> Pull the toothpicks before serving — or leave them in as party picks and warn guests."
+  },
+  {
+    id:"hamsliders", title:"Air Fryer Ham and Cheese Sliders", cat:"pork", img:"images/img-121.webp",
+    alt:"Ham and cheese sliders in a row, one lifted showing a melted Swiss cheese pull",
+    desc:"Melty ham and Swiss sliders with golden butter-brushed tops — a crowd-pleasing bite for busy nights. About $1.30 a serving (estimated).",
+    time:12, cook:9, temp:"350°F", cost:1.3, cal:320, calEst:true, servings:4, badge:"Family favorite",
+    ingredients:[
+            {n:"Mini slider buns", q:8, u:"", price:1.5},
+            {n:"Deli ham, sliced", q:8, u:"slices", price:2.0},
+            {n:"Swiss cheese, sliced", q:8, u:"slices", price:1.25},
+            {n:"Butter, melted", q:2, u:"tbsp", price:0.25},
+            {n:"Dijon mustard", q:1, u:"tsp", price:0.25}
+    ],
+    steps:[
+      "Split the buns and layer ham and Swiss inside each.",
+      "Stir the mustard into the melted butter and brush over the bun tops.",
+      "Arrange the sliders snugly in the air fryer basket.",
+      "Air fry at 350°F for 8–10 minutes until the cheese melts and the tops turn golden.",
+      "Serve hot, straight from the basket."
+    ],
+    tip:"<b>Budget tip:</b> Pack the sliders close together — they hold each other up and the cheese stays inside."
+  },
+  {
+    id:"shrimptempura", title:"Air Fryer Shrimp Tempura Bites", cat:"seafood", img:"images/img-122.webp",
+    alt:"Tempura shrimp bites in a row, one broken open showing tender shrimp",
+    desc:"Crispy tempura shrimp with a light, crackly coating — takeout crunch, no deep fryer. About $1.15 a serving (estimated).",
+    time:12, cook:9, temp:"400°F", cost:1.15, cal:220, calEst:true, servings:4, badge:"Takeout favorite",
+    ingredients:[
+            {n:"Shrimp, peeled and deveined", q:0.5, u:"lb", price:3.5},
+            {n:"Tempura batter mix", q:0.5, u:"cup", price:0.75},
+            {n:"Ice water", q:0.25, u:"cup", price:0.0},
+            {n:"Oil", q:1, u:"tbsp", price:0.25}
+    ],
+    steps:[
+      "Whisk the tempura mix with ice water until just combined — lumps are fine.",
+      "Dip each shrimp in the batter, letting the excess drip off.",
+      "Arrange in a single layer and mist lightly with oil.",
+      "Air fry at 400°F for 8–10 minutes until crisp and golden, flipping once.",
+      "Serve with sweet chili sauce for dipping."
+    ],
+    tip:"<b>Budget tip:</b> Keep the batter ice cold — cold batter is what makes tempura shatter-crisp instead of soggy."
+  },
+  {
+    id:"cheeseburgerbites", title:"Air Fryer Bacon Cheeseburger Bites", cat:"beef", img:"images/img-123.webp",
+    alt:"Bacon cheeseburger bites in a cast-iron dish, one lifted with melted cheddar stretching",
+    desc:"Juicy cheeseburger bites with crispy bacon — all the burger flavor, party size. About $1.25 a serving (estimated).",
+    time:14, cook:11, temp:"375°F", cost:1.25, cal:310, calEst:true, servings:4, badge:"Game-day snack",
+    ingredients:[
+            {n:"Ground beef", q:0.5, u:"lb", price:2.5},
+            {n:"Refrigerated biscuit dough", q:1, u:"can", price:1.0},
+            {n:"Shredded cheddar", q:0.5, u:"cup", price:0.75},
+            {n:"Cooked bacon bits", q:2, u:"tbsp", price:0.75},
+            {n:"Garlic powder", q:1, u:"tsp", price:0.1}
+    ],
+    steps:[
+      "Season the beef with garlic powder, salt, and pepper, then shape into 8 small patties.",
+      "Flatten each biscuit round and press into a mini muffin tin.",
+      "Place a patty in each cup and top with cheddar and bacon bits.",
+      "Air fry at 375°F for 10–12 minutes until the beef is cooked through and the dough is golden.",
+      "Serve with pickles on the side."
+    ],
+    tip:"<b>Budget tip:</b> Press the dough thin at the bottom — thick dough stays raw under the patty."
+  },
+  {
+    id:"spinachfetapuffs", title:"Air Fryer Spinach and Feta Puffs", cat:"veggie", img:"images/img-124.webp",
+    alt:"Spinach and feta puffs in a row, one cut open showing green spinach and white feta",
+    desc:"Flaky puffs filled with spinach and salty feta — a warm, savory bite in minutes. About $1.05 a serving (estimated).",
+    time:14, cook:11, temp:"375°F", cost:1.05, cal:240, calEst:true, servings:4, badge:"Party bite",
+    ingredients:[
+            {n:"Puff pastry, thawed", q:1, u:"sheet", price:1.75},
+            {n:"Frozen spinach, thawed and squeezed dry", q:1, u:"cup", price:1.0},
+            {n:"Crumbled feta", q:0.5, u:"cup", price:1.25},
+            {n:"Egg, beaten", q:1, u:"", price:0.25}
+    ],
+    steps:[
+      "Mix the spinach, feta, and half the beaten egg.",
+      "Cut the pastry into 8 squares and spoon filling into the center of each.",
+      "Fold into triangles and crimp the edges with a fork.",
+      "Brush with the remaining egg.",
+      "Air fry at 375°F for 10–12 minutes until puffed and golden."
+    ],
+    tip:"<b>Budget tip:</b> Squeeze the spinach bone dry — wet spinach makes the pastry soggy from the inside."
+  },
+  {
+    id:"corncheeseballs", title:"Air Fryer Corn Cheese Balls", cat:"veggie", img:"images/img-125.webp",
+    alt:"Corn cheese balls in the air fryer basket, one cut open showing melty cheese",
+    desc:"Golden corn and cheese balls with a crunchy shell and melty middle — snack time, solved. About $0.75 a serving (estimated).",
+    time:12, cook:9, temp:"375°F", cost:0.75, cal:210, calEst:true, servings:4, badge:"Game-day snack",
+    ingredients:[
+            {n:"Corn kernels", q:1, u:"cup", price:1.0},
+            {n:"Shredded mozzarella", q:1, u:"cup", price:1.25},
+            {n:"Breadcrumbs", q:0.25, u:"cup", price:0.5},
+            {n:"Egg, beaten", q:1, u:"", price:0.25},
+            {n:"Flour", q:1, u:"tbsp", price:0.05}
+    ],
+    steps:[
+      "Stir the corn, mozzarella, flour, and half the beaten egg together.",
+      "Roll into 8 balls and chill 10 minutes so they hold their shape.",
+      "Dip each ball in the remaining egg, then roll in breadcrumbs.",
+      "Air fry at 375°F for 8–10 minutes until golden and crisp.",
+      "Serve with marinara or ranch for dipping."
+    ],
+    tip:"<b>Budget tip:</b> Chill the balls before coating — warm filling leaks cheese all over the basket."
+  },
+  {
+    id:"smoresdip", title:"Air Fryer S'mores Dip", cat:"dessert", img:"images/img-126.webp",
+    alt:"S'mores dip in a cast-iron dish, a hand dipping a graham cracker into toasted marshmallow",
+    desc:"Gooey chocolate and toasted marshmallow dip with graham dippers — campfire dessert, indoors. About $0.70 a serving (estimated).",
+    time:10, cook:6, temp:"350°F", cost:0.7, cal:280, calEst:true, servings:4, badge:"Quick dessert",
+    ingredients:[
+            {n:"Chocolate chips", q:1, u:"cup", price:1.0},
+            {n:"Mini marshmallows", q:1, u:"cup", price:1.0},
+            {n:"Graham crackers, broken into dippers", q:8, u:"", price:0.75}
+    ],
+    steps:[
+      "Spread the chocolate chips in a small oven-safe dish.",
+      "Top evenly with marshmallows.",
+      "Air fry at 350°F for 5–7 minutes until the marshmallows are toasted and puffed.",
+      "Let stand 1 minute so the chocolate melts underneath.",
+      "Scoop with graham crackers while still warm."
+    ],
+    tip:"<b>Budget tip:</b> Watch the last minute closely — marshmallows go from golden to burnt in seconds."
   }
 ];
+
 
 var state = { filter:"all", query:"", favs:{}, favOnly:false, grocery:{}, current:null, servings:4 };
 
@@ -3520,9 +3665,16 @@ renderGrocery();
 <script src="images/img-117.js"></script>
 <script src="images/img-118.js"></script>
 <script src="images/img-119.js"></script>
+<script src="images/img-120.js"></script>
+<script src="images/img-121.js"></script>
+<script src="images/img-122.js"></script>
+<script src="images/img-123.js"></script>
+<script src="images/img-124.js"></script>
+<script src="images/img-125.js"></script>
+<script src="images/img-126.js"></script>
 <script src="images/free-5-dinners.js"></script>
 <script>
-(function(){var M={"images/img-1.webp":window.IMG1,"images/img-2.webp":window.IMG2,"images/img-3.webp":window.IMG3,"images/img-4.webp":window.IMG4,"images/img-5.webp":window.IMG5,"images/img-6.webp":window.IMG6,"images/img-7.webp":window.IMG7,"images/img-8.webp":window.IMG8,"images/img-9.webp":window.IMG9,"images/img-10.webp":window.IMG10,"images/img-11.webp":window.IMG11,"images/img-12.webp":window.IMG12,"images/img-13.webp":window.IMG13,"images/img-14.webp":window.IMG14,"images/img-15.webp":window.IMG15,"images/img-16.webp":window.IMG16,"images/img-17.webp":window.IMG17,"images/img-18.webp":window.IMG18,"images/img-19.webp":window.IMG19,"images/img-20.webp":window.IMG20,"images/img-21.webp":window.IMG21,"images/img-22.webp":window.IMG22,"images/img-23.webp":window.IMG23,"images/img-24.webp":window.IMG24,"images/img-25.webp":window.IMG25,"images/img-26.webp":window.IMG26,"images/img-27.webp":window.IMG27,"images/img-28.webp":window.IMG28,"images/img-29.webp":window.IMG29,"images/img-30.webp":window.IMG30,"images/img-31.webp":window.IMG31,"images/img-32.webp":window.IMG32,"images/img-33.webp":window.IMG33,"images/img-34.webp":window.IMG34,"images/img-35.webp":window.IMG35,"images/img-36.webp":window.IMG36,"images/img-37.webp":window.IMG37,"images/img-38.webp":window.IMG38,"images/img-39.webp":window.IMG39,"images/img-40.webp":window.IMG40,"images/img-41.webp":window.IMG41,"images/img-42.webp":window.IMG42,"images/img-43.webp":window.IMG43,"images/img-44.webp":window.IMG44,"images/img-45.webp":window.IMG45,"images/img-46.webp":window.IMG46,"images/img-47.webp":window.IMG47,"images/img-48.webp":window.IMG48,"images/img-49.webp":window.IMG49,"images/img-50.webp":window.IMG50,"images/img-51.webp":window.IMG51,"images/img-52.webp":window.IMG52,"images/img-53.webp":window.IMG53,"images/img-54.webp":window.IMG54,"images/img-55.webp":window.IMG55,"images/img-56.webp":window.IMG56,"images/img-57.webp":window.IMG57,"images/img-58.webp":window.IMG58,"images/img-59.webp":window.IMG59,"images/img-60.webp":window.IMG60,"images/img-61.webp":window.IMG61,"images/img-62.webp":window.IMG62,"images/img-63.webp":window.IMG63,"images/img-64.webp":window.IMG64,"images/img-65.webp":window.IMG65,"images/img-66.webp":window.IMG66,"images/img-67.webp":window.IMG67,"images/img-68.webp":window.IMG68,"images/img-69.webp":window.IMG69,"images/img-70.webp":window.IMG70,"images/img-71.webp":window.IMG71,"images/img-72.webp":window.IMG72,"images/img-73.webp":window.IMG73,"images/img-74.webp":window.IMG74,"images/img-75.webp":window.IMG75,"images/img-76.webp":window.IMG76,"images/img-77.webp":window.IMG77,"images/img-78.webp":window.IMG78,"images/img-79.webp":window.IMG79,"images/img-80.webp":window.IMG80,"images/img-81.webp":window.IMG81,"images/img-82.webp":window.IMG82,"images/img-83.webp":window.IMG83,"images/img-84.webp":window.IMG84,"images/img-85.webp":window.IMG85,"images/img-86.webp":window.IMG86,"images/img-87.webp":window.IMG87,"images/img-88.webp":window.IMG88,"images/img-89.webp":window.IMG89,"images/img-90.webp":window.IMG90,"images/img-91.webp":window.IMG91,"images/img-92.webp":window.IMG92,"images/img-93.webp":window.IMG93,"images/img-94.webp":window.IMG94,"images/img-95.webp":window.IMG95,"images/img-96.webp":window.IMG96,"images/img-97.webp":window.IMG97,"images/img-98.webp":window.IMG98,"images/img-99.webp":window.IMG99,"images/img-100.webp":window.IMG100,"images/img-101.webp":window.IMG101,"images/img-102.webp":window.IMG102,"images/img-103.webp":window.IMG103,"images/img-104.webp":window.IMG104,"images/img-105.webp":window.IMG105,"images/img-106.webp":window.IMG106,"images/img-107.webp":window.IMG107,"images/img-108.webp":window.IMG108,"images/img-109.webp":window.IMG109,"images/img-110.webp":window.IMG110,"images/img-111.webp":window.IMG111,"images/img-112.webp":window.IMG112,"images/img-113.webp":window.IMG113,"images/img-114.webp":window.IMG114,"images/img-115.webp":window.IMG115,"images/img-116.webp":window.IMG116,"images/img-117.webp":window.IMG117,"images/img-118.webp":window.IMG118,"images/img-119.webp":window.IMG119};document.querySelectorAll("img").forEach(function(el){var s=el.getAttribute("src");if(s&&M[s])el.src=M[s];});if(window.RECIPES){RECIPES.forEach(function(r){if(M[r.img])r.img=M[r.img];});}})();
+(function(){var M={"images/img-1.webp":window.IMG1,"images/img-2.webp":window.IMG2,"images/img-3.webp":window.IMG3,"images/img-4.webp":window.IMG4,"images/img-5.webp":window.IMG5,"images/img-6.webp":window.IMG6,"images/img-7.webp":window.IMG7,"images/img-8.webp":window.IMG8,"images/img-9.webp":window.IMG9,"images/img-10.webp":window.IMG10,"images/img-11.webp":window.IMG11,"images/img-12.webp":window.IMG12,"images/img-13.webp":window.IMG13,"images/img-14.webp":window.IMG14,"images/img-15.webp":window.IMG15,"images/img-16.webp":window.IMG16,"images/img-17.webp":window.IMG17,"images/img-18.webp":window.IMG18,"images/img-19.webp":window.IMG19,"images/img-20.webp":window.IMG20,"images/img-21.webp":window.IMG21,"images/img-22.webp":window.IMG22,"images/img-23.webp":window.IMG23,"images/img-24.webp":window.IMG24,"images/img-25.webp":window.IMG25,"images/img-26.webp":window.IMG26,"images/img-27.webp":window.IMG27,"images/img-28.webp":window.IMG28,"images/img-29.webp":window.IMG29,"images/img-30.webp":window.IMG30,"images/img-31.webp":window.IMG31,"images/img-32.webp":window.IMG32,"images/img-33.webp":window.IMG33,"images/img-34.webp":window.IMG34,"images/img-35.webp":window.IMG35,"images/img-36.webp":window.IMG36,"images/img-37.webp":window.IMG37,"images/img-38.webp":window.IMG38,"images/img-39.webp":window.IMG39,"images/img-40.webp":window.IMG40,"images/img-41.webp":window.IMG41,"images/img-42.webp":window.IMG42,"images/img-43.webp":window.IMG43,"images/img-44.webp":window.IMG44,"images/img-45.webp":window.IMG45,"images/img-46.webp":window.IMG46,"images/img-47.webp":window.IMG47,"images/img-48.webp":window.IMG48,"images/img-49.webp":window.IMG49,"images/img-50.webp":window.IMG50,"images/img-51.webp":window.IMG51,"images/img-52.webp":window.IMG52,"images/img-53.webp":window.IMG53,"images/img-54.webp":window.IMG54,"images/img-55.webp":window.IMG55,"images/img-56.webp":window.IMG56,"images/img-57.webp":window.IMG57,"images/img-58.webp":window.IMG58,"images/img-59.webp":window.IMG59,"images/img-60.webp":window.IMG60,"images/img-61.webp":window.IMG61,"images/img-62.webp":window.IMG62,"images/img-63.webp":window.IMG63,"images/img-64.webp":window.IMG64,"images/img-65.webp":window.IMG65,"images/img-66.webp":window.IMG66,"images/img-67.webp":window.IMG67,"images/img-68.webp":window.IMG68,"images/img-69.webp":window.IMG69,"images/img-70.webp":window.IMG70,"images/img-71.webp":window.IMG71,"images/img-72.webp":window.IMG72,"images/img-73.webp":window.IMG73,"images/img-74.webp":window.IMG74,"images/img-75.webp":window.IMG75,"images/img-76.webp":window.IMG76,"images/img-77.webp":window.IMG77,"images/img-78.webp":window.IMG78,"images/img-79.webp":window.IMG79,"images/img-80.webp":window.IMG80,"images/img-81.webp":window.IMG81,"images/img-82.webp":window.IMG82,"images/img-83.webp":window.IMG83,"images/img-84.webp":window.IMG84,"images/img-85.webp":window.IMG85,"images/img-86.webp":window.IMG86,"images/img-87.webp":window.IMG87,"images/img-88.webp":window.IMG88,"images/img-89.webp":window.IMG89,"images/img-90.webp":window.IMG90,"images/img-91.webp":window.IMG91,"images/img-92.webp":window.IMG92,"images/img-93.webp":window.IMG93,"images/img-94.webp":window.IMG94,"images/img-95.webp":window.IMG95,"images/img-96.webp":window.IMG96,"images/img-97.webp":window.IMG97,"images/img-98.webp":window.IMG98,"images/img-99.webp":window.IMG99,"images/img-100.webp":window.IMG100,"images/img-101.webp":window.IMG101,"images/img-102.webp":window.IMG102,"images/img-103.webp":window.IMG103,"images/img-104.webp":window.IMG104,"images/img-105.webp":window.IMG105,"images/img-106.webp":window.IMG106,"images/img-107.webp":window.IMG107,"images/img-108.webp":window.IMG108,"images/img-109.webp":window.IMG109,"images/img-110.webp":window.IMG110,"images/img-111.webp":window.IMG111,"images/img-112.webp":window.IMG112,"images/img-113.webp":window.IMG113,"images/img-114.webp":window.IMG114,"images/img-115.webp":window.IMG115,"images/img-116.webp":window.IMG116,"images/img-117.webp":window.IMG117,"images/img-118.webp":window.IMG118,"images/img-119.webp":window.IMG119,"images/img-120.webp":window.IMG120,"images/img-121.webp":window.IMG121,"images/img-122.webp":window.IMG122,"images/img-123.webp":window.IMG123,"images/img-124.webp":window.IMG124,"images/img-125.webp":window.IMG125,"images/img-126.webp":window.IMG126};document.querySelectorAll("img").forEach(function(el){var s=el.getAttribute("src");if(s&&M[s])el.src=M[s];});if(window.RECIPES){RECIPES.forEach(function(r){if(M[r.img])r.img=M[r.img];});}})();
 </script>
 </body>
 </html>
