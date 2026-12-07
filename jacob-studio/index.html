@@ -132,6 +132,26 @@ p{margin:0}
   filter:blur(8px);
 }
 .hero-in{position:relative}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:8px;align-items:center}
+.hero-copy{min-width:0}
+.hero-visual{display:none;position:relative;height:600px;margin-right:-10px}
+@media (min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px}
+  .hero-visual{display:block}
+}
+.pv{position:absolute;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0C1219;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;}
+.pv img{width:100%;height:100%;object-fit:cover}
+.pv-a{width:212px;height:377px;left:2px;top:96px;transform:rotate(-7deg);z-index:1;opacity:.92}
+.pv-b{width:252px;height:448px;left:112px;top:34px;transform:rotate(-.5deg);z-index:3}
+.pv-c{width:212px;height:377px;left:236px;top:112px;transform:rotate(7deg);z-index:2;opacity:.92}
+.pv-badge{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:13px;
+  background:rgba(12,17,25,.88);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.9);font-size:12.5px;font-weight:800;color:#E9EFF7;white-space:nowrap}
+.pv-badge b{color:var(--gold);font-size:15px;font-weight:900}
+.pv-badge.b1{left:-12px;top:56px;transform:rotate(-3deg)}
+.pv-badge.b2{right:-6px;bottom:66px;transform:rotate(2deg)}
+.pv-glow{position:absolute;inset:6% -4% 4% 0;background:radial-gradient(50% 46% at 50% 46%,rgba(245,196,81,.22),transparent 70%);filter:blur(30px);z-index:0}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
   border:1px solid rgba(245,196,81,.32);background:rgba(245,196,81,.08);
@@ -160,7 +180,8 @@ p{margin:0}
 .stat b{display:block;font-size:clamp(21px,3.6vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.1}
 .stat b .unit{font-size:.62em;font-weight:800;margin-left:1px;color:#DCE3EC}
 .stat b .plus{color:var(--gold)}
-.stat span{display:block;margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+.stat > span{display:block;margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+.stat b .unit{white-space:nowrap}
 
 /* ---------- work ---------- */
 #work{background:linear-gradient(180deg,transparent,rgba(255,255,255,.018) 30%,transparent)}
@@ -377,6 +398,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-in">
+     <div class="hero-grid">
+      <div class="hero-copy">
       <span class="hero-badge"><span class="dot"></span>제이콥 스튜디오 · 숏폼·릴스 전문</span>
       <h1>
         <span class="line">첫 3초에</span>
@@ -399,6 +422,17 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>24시간 내 회신</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>수정 무료 포함</span>
       </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="pv-glow"></div>
+        <div class="pv pv-a"><img src="assets/img/poster5.jpg" alt="" width="212" height="377"></div>
+        <div class="pv pv-b"><img src="assets/img/poster3.jpg" alt="" width="252" height="448"></div>
+        <div class="pv pv-c"><img src="assets/img/poster2.jpg" alt="" width="212" height="377"></div>
+        <div class="pv-badge b1"><b>197만</b> 뷰 · 단일 쇼츠</div>
+        <div class="pv-badge b2"><b>24시간</b> 내 첫 시안</div>
+      </div>
+     </div>
 
       <div class="stats reveal">
         <div class="stat"><b>197<span class="unit">만</span></b><span>단일 쇼츠 조회수</span></div>
@@ -599,7 +633,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Process</span>
-        <h2>상담부터 납품까지 <span class="gold">3단계</span></h2>
+        <h2>상담부터 납품까지 <span class="gold">4단계</span></h2>
         <p>복잡한 계약서 없이 카톡으로 시작합니다.</p>
       </div>
       <div class="steps reveal">
