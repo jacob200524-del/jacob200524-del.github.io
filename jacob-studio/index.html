@@ -231,7 +231,7 @@ p{margin:0}
 }
 .play-in svg{width:20px;height:20px;margin-left:3px}
 .frame:hover .play-in{transform:scale(1.06);background:#fff}
-.work-card.playing .play{opacity:0;pointer-events:none}
+.work-card.started .play{opacity:0;pointer-events:none}
 .spinner{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
 .work-card.loading .spinner{display:grid}
 .spinner i{width:34px;height:34px;border-radius:50%;border:2.5px solid rgba(255,255,255,.22);border-top-color:#fff;animation:spin .8s linear infinite}
@@ -755,10 +755,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
   var players=cards.map(function(f){return f.querySelector('video');});
   function stopOthers(current){
     players.forEach(function(v){ if(v!==current && !v.paused){ v.pause(); } });
-    cards.forEach(function(c){
-      var v=c.querySelector('video');
-      if(v!==current){ c.closest('.work-card').classList.remove('playing'); }
-    });
   }
   cards.forEach(function(frame){
     var video=frame.querySelector('video');
@@ -769,21 +765,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
     frame.appendChild(sp);
     function toggle(e){
       e.preventDefault();
-      if(video.paused){
-        stopOthers(video);
-        card.classList.add('playing');
-        card.classList.add('loading');
-        var p=video.play();
-        if(p&&p.catch){p.catch(function(){card.classList.remove('playing');card.classList.remove('loading');});}
-      }else{
-        video.pause();
-        card.classList.remove('playing');
-      }
+      stopOthers(video);
+      video.controls=true;
+      card.classList.add('started');
+      card.classList.add('loading');
+      var p=video.play();
+      if(p&&p.catch){p.catch(function(){card.classList.remove('started');card.classList.remove('loading');});}
     }
     btn.addEventListener('click',toggle);
-    video.addEventListener('click',toggle);
     video.addEventListener('playing',function(){card.classList.remove('loading');});
-    video.addEventListener('ended',function(){card.classList.remove('playing');});
   });
 
   /* reveal on scroll */
