@@ -36,12 +36,25 @@
   "email": "freedommm202609@gmail.com",
   "areaServed": "KR",
   "priceRange": "20000-75000 KRW",
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "reviewCount": "3", "bestRating": "5", "worstRating": "1" },
   "review": [{
     "@type": "Review",
     "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
     "author": { "@type": "Person", "name": "번개장터 구매자" },
     "reviewBody": "긴말 필요 없이 최고입니다.",
     "itemReviewed": { "@type": "Service", "name": "숏폼·릴스 컷편집 제작" }
+  },{
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "번개장터 구매자" },
+    "reviewBody": "상품 설명과 실제 상품이 동일하고, 상품 정보가 자세히 적혀 있으며 배송이 빠릅니다.",
+    "itemReviewed": { "@type": "Service", "name": "숏폼·릴스 컷편집 제작" }
+  },{
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "크몽 구매자" },
+    "reviewBody": "고급스럽게 영상물이 잘 나왔습니다.",
+    "itemReviewed": { "@type": "Service", "name": "식전영상 제작" }
   }],
   "sameAs": ["https://open.kakao.com/o/sBIoHNZi"]
 }
@@ -88,6 +101,7 @@ p{margin:0}
 .section-head{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
 .section-head h2{font-size:clamp(28px,4.6vw,46px);margin-top:14px}
 .section-head p{margin-top:16px;color:var(--muted);font-size:clamp(15px,1.7vw,17px)}
+.section-head p b{color:#E7EDF6;font-weight:800}
 .gold{color:var(--gold)}
 
 /* ---------- buttons ---------- */
@@ -267,6 +281,13 @@ p{margin:0}
 }
 .review-shot img{width:100%;height:auto;display:block}
 .review-cap{margin-top:11px;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+.review-cap b{color:#C9D3E1;font-weight:800}
+.review-stats{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 clamp(26px,4vw,38px)}
+@media (max-width:600px){.review-stats{grid-template-columns:1fr 1fr}.review-stats div:last-child{grid-column:1/-1}}
+.review-stats div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.review-stats b{display:block;font-size:20px;font-weight:900;color:var(--gold);letter-spacing:-.03em}
+.review-stats span{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.review-grid + .review-grid{margin-top:clamp(34px,5vw,56px);padding-top:clamp(34px,5vw,56px);border-top:1px solid var(--line)}
 .review-stars{display:flex;align-items:center;gap:4px}
 .review-stars svg{width:19px;height:19px;color:var(--gold);filter:drop-shadow(0 2px 8px rgba(245,196,81,.35))}
 .review-stars b{margin-left:8px;font-size:16px;font-weight:900;letter-spacing:-.02em}
@@ -596,16 +617,22 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
       <div class="section-head reveal">
         <span class="eyebrow">Real Review</span>
         <h2>실제로 맡기신 분의 <span class="gold">후기</span></h2>
-        <p>샘플이 아니라, 돈을 주고 영상을 받아가신 구매자가 남긴 후기입니다. 구매자 닉네임은 개인정보 보호를 위해 가려 두었습니다.</p>
+        <p>샘플이 아니라, 돈을 주고 영상을 받아가신 분들이 직접 남긴 후기입니다. 번개장터 2건, 크몽 1건 — <b>세 건 모두 별점 5.0</b>입니다. 구매자 닉네임은 개인정보라 가려 두었습니다.</p>
+      </div>
+
+      <div class="review-stats reveal">
+        <div><b>★ 5.0</b><span>번개장터 후기 2건</span></div>
+        <div><b>★ 5.0</b><span>크몽 후기 1건</span></div>
+        <div><b>3건</b><span>실거래 구매자 후기 · 모두 만점</span></div>
       </div>
 
       <div class="review-grid">
         <div class="reveal">
           <div class="review-shot">
-            <img src="assets/img/review-bangaejang-1208.png" width="885" height="540" loading="lazy" decoding="async"
-                 alt="번개장터 구매자 후기 캡처 — 별점 5.0, 긴말 필요 없이 최고입니다, 번개톡 답변이 빨라요·배송이 빨라요·친절하고 배려가 넘쳐요 (닉네임 가림 처리)">
+            <img src="assets/img/review-bangaejang-1208.png" width="945" height="1200" loading="lazy" decoding="async"
+                 alt="번개장터 구매 후기 2건 전체 캡처 — 두 건 모두 별점 5.0. 1번째 후기: 긴말 필요 없이 최고입니다, 번개톡 답변이 빨라요·배송이 빨라요·친절하고 배려가 넘쳐요 / 2번째 후기: 상품 설명과 실제 상품이 동일해요·상품 정보가 자세히 적혀있어요·배송이 빨라요 (닉네임 2건 모두 모자이크 처리)">
           </div>
-          <p class="review-cap">번개장터 구매 후기 화면 캡처 · 구매자 닉네임 가림 처리</p>
+          <p class="review-cap">번개장터 구매 후기 <b>2건 전체</b> 화면 캡처 · 두 건 모두 5.0 · 닉네임 모자이크 처리</p>
         </div>
 
         <div class="review-copy reveal">
@@ -624,14 +651,45 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
             <li>친절하고 배려가 넘쳐요</li>
           </ul>
           <div class="review-meta">
-            <div><span>플랫폼</span><b>번개장터 · 거래 후 작성된 구매자 후기</b></div>
+            <div><span>플랫폼</span><b>번개장터 · 거래 후 작성된 구매자 후기 2건</b></div>
             <div><span>거래상품</span><b>릴스·쇼츠 컷편집 (197만 뷰 후킹 편집)</b></div>
           </div>
         </div>
       </div>
 
+      <div class="review-grid">
+        <div class="reveal">
+          <div class="review-shot">
+            <img src="assets/img/review-kmong-1208.png" width="1020" height="640" loading="lazy" decoding="async"
+                 alt="크몽 구매 후기 캡처 — 별점 5.0, 고급스럽게 영상물이 잘 나왔습니다, 작업일 1일, 주문 금액 5만원 미만 (구매자 아이디 가림 처리)">
+          </div>
+          <p class="review-cap">크몽 구매 후기 화면 캡처 · 5.0 · 구매자 아이디 가림 처리</p>
+        </div>
+
+        <div class="review-copy reveal">
+          <div class="review-stars" aria-label="별점 5.0 / 5.0">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <b>5.0</b><span>/ 5.0</span>
+          </div>
+          <blockquote>“고급스럽게 영상물이 잘 나왔습니다.”</blockquote>
+          <ul class="review-tags">
+            <li>작업일 1일</li>
+            <li>주문 금액 5만원 미만</li>
+            <li>식전영상 당일 제작</li>
+          </ul>
+          <div class="review-meta">
+            <div><span>플랫폼</span><b>크몽 · 구매 확정 후 작성된 후기</b></div>
+            <div><span>거래상품</span><b>트렌디한 매거진 감성 식전영상 (당일 제작)</b></div>
+          </div>
+        </div>
+      </div>
+
       <div class="review-foot reveal">
-        <p>다음에 <b>이 자리에 들어갈 후기</b>는 사장님 것일 수도 있습니다.</p>
+        <p>다음에 <b>이 자리에 들어갈 후기</b>는 사장님 것일 수도 있습니다. 원본 사진만 보내주시면 1~2일 안에 완성본을 받아보세요.</p>
         <a class="btn btn-ghost btn-sm" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 상담하기</a>
       </div>
     </div>
