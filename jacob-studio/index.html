@@ -36,6 +36,13 @@
   "email": "freedommm202609@gmail.com",
   "areaServed": "KR",
   "priceRange": "20000-75000 KRW",
+  "review": [{
+    "@type": "Review",
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+    "author": { "@type": "Person", "name": "번개장터 구매자" },
+    "reviewBody": "긴말 필요 없이 최고입니다.",
+    "itemReviewed": { "@type": "Service", "name": "숏폼·릴스 컷편집 제작" }
+  }],
   "sameAs": ["https://open.kakao.com/o/sBIoHNZi"]
 }
 </script>
@@ -249,6 +256,38 @@ p{margin:0}
 .work-cta p{font-size:14.5px;color:var(--muted)}
 .work-cta p b{color:#fff}
 
+/* ---------- review ---------- */
+#review{background:linear-gradient(180deg,transparent,rgba(245,196,81,.05) 42%,transparent)}
+.review-grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:center}
+@media (min-width:900px){.review-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4vw,52px)}}
+.review-shot{
+  position:relative;border-radius:20px;overflow:hidden;background:#fff;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 44px 90px -46px rgba(0,0,0,.98),0 0 0 1px rgba(255,255,255,.05) inset;
+}
+.review-shot img{width:100%;height:auto;display:block}
+.review-cap{margin-top:11px;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+.review-stars{display:flex;align-items:center;gap:4px}
+.review-stars svg{width:19px;height:19px;color:var(--gold);filter:drop-shadow(0 2px 8px rgba(245,196,81,.35))}
+.review-stars b{margin-left:8px;font-size:16px;font-weight:900;letter-spacing:-.02em}
+.review-stars span{margin-left:2px;font-size:12.5px;color:var(--muted-2);font-weight:700;align-self:center}
+.review-copy blockquote{
+  margin:16px 0 0;padding:0;border:0;color:#fff;
+  font-size:clamp(22px,3.6vw,31px);font-weight:900;letter-spacing:-.035em;line-height:1.34;
+}
+.review-tags{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:7px}
+.review-tags li{
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#E3E9F2;
+  background:rgba(245,196,81,.10);border:1px solid rgba(245,196,81,.24);
+}
+.review-meta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13.5px;color:var(--muted)}
+.review-meta div{display:flex;gap:12px;align-items:baseline}
+.review-meta span{flex:none;min-width:66px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--muted-2)}
+.review-meta b{color:#E2E9F2;font-weight:700;letter-spacing:-.01em}
+.review-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:clamp(26px,4vw,38px);padding-top:22px;border-top:1px solid var(--line)}
+.review-foot p{font-size:14px;color:var(--muted)}
+.review-foot p b{color:#fff}
+
 /* ---------- pricing ---------- */
 .price-grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:780px){.price-grid{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}}
@@ -392,6 +431,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#work">포트폴리오</a>
+      <a href="#review">후기</a>
       <a href="#pricing">가격</a>
       <a href="#why">강점</a>
       <a href="#faq">FAQ</a>
@@ -546,6 +586,54 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(96px + env(safe-area
       <div class="work-cta">
         <p>영상 보시고 <b>“우리 가게도 이렇게”</b> 싶으시면, 소재 사진만 보내주세요.</p>
         <a class="btn btn-kakao" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL REVIEW -->
+  <section class="section" id="review">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Real Review</span>
+        <h2>실제로 맡기신 분의 <span class="gold">후기</span></h2>
+        <p>샘플이 아니라, 돈을 주고 영상을 받아가신 구매자가 남긴 후기입니다. 구매자 닉네임은 개인정보 보호를 위해 가려 두었습니다.</p>
+      </div>
+
+      <div class="review-grid">
+        <div class="reveal">
+          <div class="review-shot">
+            <img src="assets/img/review-bangaejang-1208.png" width="885" height="540" loading="lazy" decoding="async"
+                 alt="번개장터 구매자 후기 캡처 — 별점 5.0, 긴말 필요 없이 최고입니다, 번개톡 답변이 빨라요·배송이 빨라요·친절하고 배려가 넘쳐요 (닉네임 가림 처리)">
+          </div>
+          <p class="review-cap">번개장터 구매 후기 화면 캡처 · 구매자 닉네임 가림 처리</p>
+        </div>
+
+        <div class="review-copy reveal">
+          <div class="review-stars" aria-label="별점 5.0 / 5.0">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.86 6.05 6.64.86-4.87 4.6 1.24 6.59L12 17.5l-5.87 3.2 1.24-6.59L2.5 9.51l6.64-.86z"/></svg>
+            <b>5.0</b><span>/ 5.0</span>
+          </div>
+          <blockquote>“긴말 필요 없이 최고입니다.”</blockquote>
+          <ul class="review-tags">
+            <li>번개톡 답변이 빨라요</li>
+            <li>배송이 빨라요</li>
+            <li>친절하고 배려가 넘쳐요</li>
+          </ul>
+          <div class="review-meta">
+            <div><span>플랫폼</span><b>번개장터 · 거래 후 작성된 구매자 후기</b></div>
+            <div><span>거래상품</span><b>릴스·쇼츠 컷편집 (197만 뷰 후킹 편집)</b></div>
+            <div><span>별점</span><b>5.0 / 5.0</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-foot reveal">
+        <p>다음에 <b>이 자리에 들어갈 후기</b>는 사장님 것일 수도 있습니다.</p>
+        <a class="btn btn-ghost btn-sm" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 상담하기</a>
       </div>
     </div>
   </section>
