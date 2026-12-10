@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jacob200524-del.github.io/wedding/sitemap.xml
