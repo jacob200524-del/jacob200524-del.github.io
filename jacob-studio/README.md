@@ -4,6 +4,6 @@
 
 - 8개 업종 예시 영상(가상 브랜드·매장 샘플)
 - 가격표: 30~40초 숏폼 30,000원 / 60초 풀편집 40,000원 / 4편 패키지 100,000원(1편당 25,000원)
-- 문의: 카카오톡 오픈채팅
+- 문의: 인스타그램 DM [@jacob.studio.kr](https://ig.me/m/jacob.studio.kr) · 이메일 freedommm202609@gmail.com
 
 정적 페이지(GitHub Pages)로, 빌드 과정 없이 `index.html`을 그대로 서빙합니다.
