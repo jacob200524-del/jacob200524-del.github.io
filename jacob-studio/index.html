@@ -1293,6 +1293,10 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
     return comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
   }
   var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  counters.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.bottom < 0){ el.textContent = fmt(parseFloat(el.getAttribute('data-count')) || 0, el.getAttribute('data-comma') === '1'); }
+  });
   function runCount(el){
     var target = parseFloat(el.getAttribute('data-count')) || 0;
     var comma = el.getAttribute('data-comma') === '1';
