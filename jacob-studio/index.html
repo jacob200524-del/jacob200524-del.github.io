@@ -615,14 +615,23 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
 .work-proof a:hover{color:#fff;border-color:rgba(246,206,106,.44)}
 .work-proof b{color:var(--gold);font-weight:900}
 
+/* 모바일 첫 화면: 3초 미리보기가 하단 플로팅 바에 가리지 않도록 상단 리듬 압축 */
+@media (max-width:560px){
+  .hero{padding-top:34px;padding-bottom:34px}
+  .hero h1{margin-top:18px;font-size:31px}
+  .hero-sub{margin-top:18px;font-size:14.8px;line-height:1.72}
+  .hero-sub .q{font-size:15.5px;margin-bottom:10px;line-height:1.52}
+  .hero-cta{margin-top:24px}
+}
+
 /* 모바일 첫 화면 3초 미리보기 */
 .hero-peek{display:none}
 @media (max-width:999px){
   .hero-peek{
     display:flex;flex-direction:row;align-items:center;gap:15px;
-    width:100%;margin-top:24px;
+    width:100%;margin-top:18px;
   }
-  .hero-peek .frame{width:112px;flex:none;border-radius:14px;box-shadow:0 18px 40px -26px #000}
+  .hero-peek .frame{width:102px;flex:none;border-radius:14px;box-shadow:0 18px 40px -26px #000}
   .hero-peek .play-in{width:38px;height:38px}
   .hero-peek .play-in svg{width:14px;height:14px;margin-left:2px}
   .hero-peek-txt{min-width:0}
