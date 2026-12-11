@@ -603,6 +603,34 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
 .floatbar .btn{min-height:46px;padding:0 16px;font-size:14.5px;border-radius:12px;flex:none}
 @media (min-width:880px){.floatbar{display:none}}
 
+/* ---------- work first (hero 바로 아래 대표 샘플) ---------- */
+#work.work-first{padding-top:clamp(20px,3vw,34px)}
+.work-proof{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 clamp(22px,3vw,30px)}
+.work-proof a,.work-proof > span{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;
+  font-size:12.5px;font-weight:700;color:#C6D0DE;letter-spacing:-.01em;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);
+}
+.work-proof a{transition:border-color .25s var(--ease),color .25s var(--ease)}
+.work-proof a:hover{color:#fff;border-color:rgba(246,206,106,.44)}
+.work-proof b{color:var(--gold);font-weight:900}
+
+/* 모바일 첫 화면 3초 미리보기 */
+.hero-peek{display:none}
+@media (max-width:999px){
+  .hero-peek{
+    display:flex;flex-direction:row;align-items:center;gap:15px;
+    width:100%;margin-top:24px;
+  }
+  .hero-peek .frame{width:112px;flex:none;border-radius:14px;box-shadow:0 18px 40px -26px #000}
+  .hero-peek .play-in{width:38px;height:38px}
+  .hero-peek .play-in svg{width:14px;height:14px;margin-left:2px}
+  .hero-peek-txt{min-width:0}
+  .hero-peek-txt b{display:block;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--gold)}
+  .hero-peek-txt span{display:block;margin-top:6px;font-size:13.5px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .hero-peek-txt em{display:block;margin-top:5px;font-style:normal;font-size:12.5px;font-weight:600;color:#94A1B4;line-height:1.5}
+}
+
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -619,8 +647,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
       <span class="logo-txt"><small>JACOB STUDIO</small>제이콥 스튜디오</span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#story">197만 뷰</a>
       <a href="#work">포트폴리오</a>
+      <a href="#story">197만 뷰</a>
       <a href="#review">후기</a>
       <a href="#pricing">가격</a>
       <a href="#faq">FAQ</a>
@@ -657,6 +685,17 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
             </a>
             <a class="btn btn-ghost" href="#work">8편 영상 먼저 보기</a>
           </div>
+          <div class="work-card hero-peek" data-video>
+            <div class="frame">
+              <video src="assets/video/v7.mp4" poster="assets/img/poster7.jpg" playsinline preload="none" aria-label="멍담 반려견 간식 샘플 영상"></video>
+              <button class="play" type="button" aria-label="멍담 반려견 간식 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+            </div>
+            <div class="hero-peek-txt">
+              <b>3초만 보세요</b>
+              <span>멍담 · 반려견 간식 · 28초</span>
+              <em>“택배 오자마자 코 박음”</em>
+            </div>
+          </div>
           <div class="hero-note">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>상담·견적 무료</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>대본 확정 후 1~2일</span>
@@ -680,6 +719,102 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
         <div class="stat"><b><span class="plus">+</span><span data-count="1000" data-comma="1">0</span><span class="unit">명</span></b><span>구독자 증가 (2일)</span></div>
         <div class="stat"><b><span data-count="8">0</span><span class="unit">편</span></b><span>업종별 샘플 포트폴리오</span></div>
         <div class="stat"><b><span data-count="30000" data-comma="1">0</span><span class="unit">원~</span></b><span>편집 1편 단가</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section work-first" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Portfolio · 탭하면 바로 재생</span>
+        <h2>업종마다 다른 <span class="gold">첫 3초</span></h2>
+        <p><b>카드를 탭하면 소리까지 바로 재생</b>됩니다. 국밥·건강식품·필라테스·반려견·뷰티·도시락·샴푸·인테리어 — 8개 업종을 각각 다른 후킹 구조로 만들었습니다.</p>
+      </div>
+
+      <div class="work-proof reveal">
+        <a href="#review"><b>★ 5.0</b> 실고객 후기 3건</a>
+        <span><b>197만 뷰</b> 단일 쇼츠</span>
+        <a href="#pricing"><b>30,000원</b>부터 · 대본 확정 후 1~2일</a>
+      </div>
+
+      <div class="work-scroller reveal" id="workScroller" role="list" aria-label="업종별 숏폼 포트폴리오 8편">
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">국밥·식당</span><span class="brand">온정국밥</span><span class="dur">34초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v3.mp4" poster="assets/img/poster3.jpg" playsinline preload="none" aria-label="국밥 식당 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="온정국밥 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“새벽 4시부터 끓인 국물”</b><br>시간·정성 증명 → 맛 트리거형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">건강식품</span><span class="brand">장앤핏</span><span class="dur">42초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v1.mp4" poster="assets/img/poster1.jpg" playsinline preload="none" aria-label="건강식품 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="장앤핏 건강식품 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“아침마다 더부룩 하다면?”</b><br>증상 공감 → 제품 등장형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">필라테스</span><span class="brand">숨필라테스</span><span class="dur">31초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v6.mp4" poster="assets/img/poster6.jpg" playsinline preload="none" aria-label="필라테스 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="숨필라테스 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“몸치인데 필라테스 돼나요?”</b><br>댓글 반응 → 오해 반박형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">반려견</span><span class="brand">멍담</span><span class="dur">28초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v7.mp4" poster="assets/img/poster7.jpg" playsinline preload="none" aria-label="반려견 용품 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="멍담 반려견 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“택배 오자마자 코 박음”</b><br>반응 캐치 → 언박싱형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">뷰티</span><span class="brand">LUMIEL</span><span class="dur">40초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v2.mp4" poster="assets/img/poster2.jpg" playsinline preload="none" aria-label="뷰티 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="LUMIEL 뷰티 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“친구가 피부과 다녀왔냐고”</b><br>주변 반응 → 비포/애프터형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">도시락</span><span class="brand">FRESHFIT</span><span class="dur">28초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v8.mp4" poster="assets/img/poster8.jpg" playsinline preload="none" aria-label="도시락 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="FRESHFIT 도시락 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“편의점 vs 식단 도시락”</b><br>비교 구도 → 가성비 설득형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">샴푸</span><span class="brand">MODAM</span><span class="dur">32초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v5.mp4" poster="assets/img/poster5.jpg" playsinline preload="none" aria-label="샴푸 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="MODAM 샴푸 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“아침마다 정수리가 허해요”</b><br>BEFORE 고백 → 해결 제시형</p>
+        </article>
+        <article class="work-card" role="listitem">
+          <div class="card-meta"><span class="tag">인테리어</span><span class="brand">숲결인테리어</span><span class="dur">36초</span></div>
+          <div class="frame" data-video>
+            <video src="assets/video/v4.mp4" poster="assets/img/poster4.jpg" playsinline preload="none" aria-label="인테리어 광고 샘플 영상"></video>
+            <button class="play" type="button" aria-label="숲결인테리어 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
+          </div>
+          <p class="hook"><b>“견적 전 꼭 확인할 3가지”</b><br>손실 회피 → 정보 제공형</p>
+        </article>
+      </div>
+
+      <div class="swipe-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        옆으로 넘겨서 8편 모두 보기
+      </div>
+
+      <p class="note">※ 위 8편은 업종별 제작 스타일을 보여드리기 위한 <b style="color:#B9C3D2">가상 브랜드·매장 샘플</b>입니다. 실제 광고주 소재와 브랜드는 비공개로 진행합니다. 실적 수치는 운영 채널에서 확인한 값입니다(단일 쇼츠 197만 뷰 · 구독자 2일 +1,000명).</p>
+
+      <div class="work-cta">
+        <p>영상 보시고 <b>“우리 가게도 이렇게”</b> 싶으시면, 소재 사진만 보내주세요.</p>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 문의하기</a>
       </div>
     </div>
   </section>
@@ -775,103 +910,6 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
           <span>같은 채널, 같은 계정입니다. 구조를 바꾸자 도달이 달라졌습니다. 이 구조를 광고에 그대로 이식합니다.</span>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Portfolio</span>
-        <h2>업종마다 다른 <span class="gold">첫 3초</span></h2>
-        <p>광고주가 원하는 건 예쁜 영상이 아니라, <b>스크롤을 멈추게 하는 한 문장</b>입니다.<br>국밥·뷰티·건강식품·인테리어·샴푸·필라테스·반려견·도시락 — 8개 업종을 각각 다른 후킹 구조로 만들었습니다. 카드를 탭하면 바로 재생됩니다.</p>
-      </div>
-
-      <div class="work-scroller reveal" id="workScroller" role="list" aria-label="업종별 숏폼 포트폴리오 8편">
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">건강식품</span><span class="brand">장앤핏</span><span class="dur">42초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v1.mp4" poster="assets/img/poster1.jpg" playsinline preload="none" aria-label="건강식품 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="장앤핏 건강식품 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“아침마다 더부룩 하다면?”</b><br>증상 공감 → 제품 등장형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">뷰티</span><span class="brand">LUMIEL</span><span class="dur">40초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v2.mp4" poster="assets/img/poster2.jpg" playsinline preload="none" aria-label="뷰티 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="LUMIEL 뷰티 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“친구가 피부과 다녀왔냐고”</b><br>주변 반응 → 비포/애프터형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">국밥·식당</span><span class="brand">온정국밥</span><span class="dur">34초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v3.mp4" poster="assets/img/poster3.jpg" playsinline preload="none" aria-label="국밥 식당 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="온정국밥 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“새벽 4시부터 끓인 국물”</b><br>시간·정성 증명 → 맛 트리거형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">인테리어</span><span class="brand">숲결인테리어</span><span class="dur">36초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v4.mp4" poster="assets/img/poster4.jpg" playsinline preload="none" aria-label="인테리어 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="숲결인테리어 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“견적 전 꼭 확인할 3가지”</b><br>손실 회피 → 정보 제공형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">샴푸</span><span class="brand">MODAM</span><span class="dur">32초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v5.mp4" poster="assets/img/poster5.jpg" playsinline preload="none" aria-label="샴푸 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="MODAM 샴푸 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“아침마다 정수리가 허해요”</b><br>BEFORE 고백 → 해결 제시형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">필라테스</span><span class="brand">숨필라테스</span><span class="dur">31초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v6.mp4" poster="assets/img/poster6.jpg" playsinline preload="none" aria-label="필라테스 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="숨필라테스 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“몸치인데 필라테스 돼나요?”</b><br>댓글 반응 → 오해 반박형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">반려견</span><span class="brand">멍담</span><span class="dur">28초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v7.mp4" poster="assets/img/poster7.jpg" playsinline preload="none" aria-label="반려견 용품 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="멍담 반려견 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“택배 오자마자 코 박음”</b><br>반응 캐치 → 언박싱형</p>
-        </article>
-
-        <article class="work-card" role="listitem">
-          <div class="card-meta"><span class="tag">도시락</span><span class="brand">FRESHFIT</span><span class="dur">28초</span></div>
-          <div class="frame" data-video>
-            <video src="assets/video/v8.mp4" poster="assets/img/poster8.jpg" playsinline preload="none" aria-label="도시락 광고 샘플 영상"></video>
-            <button class="play" type="button" aria-label="FRESHFIT 도시락 샘플 영상 재생"><span class="play-in"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
-          </div>
-          <p class="hook"><b>“편의점 vs 식단 도시락”</b><br>비교 구도 → 가성비 설득형</p>
-        </article>
-      </div>
-
-      <div class="swipe-hint">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-        옆으로 넘겨서 8편 모두 보기
-      </div>
-
-      <p class="note">※ 위 8편은 업종별 제작 스타일을 보여드리기 위한 <b style="color:#B9C3D2">가상 브랜드·매장 샘플</b>입니다. 실제 광고주 소재와 브랜드는 비공개로 진행합니다. 실적 수치는 운영 채널에서 확인한 값입니다(단일 쇼츠 197만 뷰 · 구독자 2일 +1,000명).</p>
-
-      <div class="work-cta">
-        <p>영상 보시고 <b>“우리 가게도 이렇게”</b> 싶으시면, 소재 사진만 보내주세요.</p>
-        <a class="btn btn-kakao" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 문의하기</a>
-      </div>
     </div>
   </section>
 
