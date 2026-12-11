@@ -528,6 +528,23 @@ p{margin:0}
 .step h3{margin-top:12px;font-size:16px;letter-spacing:-.025em}
 .step p{margin-top:8px;font-size:13.5px;color:#9DA9BA;line-height:1.65}
 
+/* ---------- guide (6 cuts) ---------- */
+.guide-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:660px){.guide-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.guide-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.guide{position:relative;padding:22px 20px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.guide .n{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--gold);opacity:.9}
+.guide h3{margin-top:10px;font-size:16px;letter-spacing:-.025em;line-height:1.4}
+.guide p{margin-top:8px;font-size:13.5px;color:#9DA9BA;line-height:1.68}
+.guide-note{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:18px 20px;border-radius:14px;border:1px dashed rgba(246,206,106,.32);background:rgba(246,206,106,.05)}
+.guide-note b{color:#EAF0F8;font-size:14px;letter-spacing:-.02em;margin-right:4px}
+.guide-note span{font-size:13px;color:#A8B3C2;line-height:1.6}
+.guide-note span::before{content:"·";margin-right:7px;color:var(--gold)}
+.guide-foot{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.guide-foot p{flex:1 1 320px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.guide-foot p b{color:#EAF0F8}
+.guide-foot .btn{min-height:52px;padding:0 24px;font-size:14.5px}
+
 /* ---------- faq ---------- */
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -1130,6 +1147,57 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
     </div>
   </section>
 
+  <!-- SHOOTING GUIDE -->
+  <section class="section" id="guide" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Shooting Guide</span>
+        <h2>촬영 장비 없이, <span class="gold">6컷</span>이면 충분합니다</h2>
+        <p>처음 쇼츠를 맡기는 사장님이 가장 많이 묻는 질문이 있습니다. "사진을 몇 컷 준비하면 될까요?" 휴대폰 세로로 3초씩, 6컷이면 30초 영상 한 편이 나옵니다.</p>
+      </div>
+      <div class="guide-grid reveal">
+        <div class="guide">
+          <div class="n">01</div>
+          <h3>첫 2초를 잡을 컷</h3>
+          <p>손님이 스크롤을 멈출 장면 1컷. 가장 자랑하고 싶은 순간이면 됩니다.</p>
+        </div>
+        <div class="guide">
+          <div class="n">02</div>
+          <h3>메뉴·제품 클로즈업 ①</h3>
+          <p>가장 예쁘게 나온 것 1컷. 가까이 당겨서 찍어주세요.</p>
+        </div>
+        <div class="guide">
+          <div class="n">03</div>
+          <h3>메뉴·제품 클로즈업 ②</h3>
+          <p>다른 각도 1컷. 위에서, 옆에서 한 번 더.</p>
+        </div>
+        <div class="guide">
+          <div class="n">04</div>
+          <h3>손이 움직이는 장면</h3>
+          <p>붓고, 자르고, 포장하는 손 1컷. 움직임이 있으면 영상이 살아납니다.</p>
+        </div>
+        <div class="guide">
+          <div class="n">05</div>
+          <h3>완성·전달 장면</h3>
+          <p>테이블에 오른 접시, 손님에게 건네는 손 1컷.</p>
+        </div>
+        <div class="guide">
+          <div class="n">06</div>
+          <h3>매장 외관·로고</h3>
+          <p>들어오는 입구, 간판, 마무리 1컷. 위치를 알려주는 장면입니다.</p>
+        </div>
+      </div>
+      <div class="guide-note reveal">
+        <b>찍을 때 세 가지만</b>
+        <span>세로(9:16) 그대로</span><span>한 장면 3초씩, 6번</span><span>밝은 곳에서, 소리는 꺼도</span>
+      </div>
+      <div class="guide-foot reveal">
+        <p>6컷을 보내주시면 <b>15초 시안</b>을 먼저 만들어 보여드립니다. 결제는 시안을 보신 뒤에 정하시면 됩니다.</p>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 6컷 보내기</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section" id="faq" style="padding-top:0">
     <div class="wrap">
@@ -1138,6 +1206,10 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
         <h2>자주 묻는 질문</h2>
       </div>
       <div class="faq reveal">
+        <details>
+          <summary>사진은 몇 컷이나 준비하면 되나요?</summary>
+          <p>휴대폰 세로 원본 <b>6컷</b>이면 충분합니다. ① 첫 2초를 잡을 컷 ②③ 메뉴·제품 클로즈업 2컷 ④ 손이 움직이는 장면 ⑤ 완성·전달 장면 ⑥ 매장 외관·로고. 한 장면 3초씩 끊어서 찍어 보내주시면 됩니다. 여유가 있으면 8컷까지 보내주셔도 좋습니다.</p>
+        </details>
         <details>
           <summary>영상 소재가 없어도 되나요?</summary>
           <p>네. <b>사진 몇 장과 짧은 영상</b>만 있으면 됩니다. 매장 사진, 제품 사진, 메뉴 사진, 손님 후기 캡처 무엇이든 좋습니다. 소스가 부족하면 <b>AI 소스 생성</b> 단계에서 제품·인물·사용 장면을 만들어 채웁니다.</p>
