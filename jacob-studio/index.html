@@ -35,7 +35,7 @@
   "description": "소상공인·쇼핑몰을 위한 숏폼·릴스 광고 영상 제작 — 기획·대본, AI 소스 생성, 편집, 피드백 반영",
   "email": "freedommm202609@gmail.com",
   "areaServed": "KR",
-  "priceRange": "30000-150000 KRW",
+  "priceRange": "30000-180000 KRW",
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "reviewCount": "3", "bestRating": "5", "worstRating": "1" },
   "review": [{
     "@type": "Review",
@@ -640,6 +640,20 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
   .hero-peek-txt em{display:block;margin-top:5px;font-style:normal;font-size:12.5px;font-weight:600;color:#94A1B4;line-height:1.5}
 }
 
+/* ---------- detail cards ---------- */
+.card-rail{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.card-rail{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1060px){.card-rail{grid-template-columns:repeat(5,1fr)}}
+.dcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.dcard:hover,.dcard:focus-visible{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 40px rgba(0,0,0,.45);outline:none}
+.dcard-img{display:block;aspect-ratio:1/1;background:#0B0F16}
+.dcard-img img{display:block;width:100%;height:100%;object-fit:cover}
+.dcard-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:12px 13px 14px;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#EAF0F8}
+.dcard-cap b{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--gold)}
+.dcard-cap em{flex-basis:100%;font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.card-note{margin-top:16px;font-size:12.5px;color:var(--muted-2);letter-spacing:-.01em;line-height:1.7}
+.card-note b{color:#C4CEDC}
+
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -660,6 +674,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
       <a href="#story">197만 뷰</a>
       <a href="#review">후기</a>
       <a href="#pricing">가격</a>
+      <a href="#cards">카드</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-kakao btn-sm nav-cta" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">
@@ -1110,12 +1125,12 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
           <span class="track">AI 광고영상 제작</span>
           <h3>AI 광고영상 풀제작</h3>
           <div class="pl"><b>50,000</b><span class="cur">원~</span></div>
-          <p class="per">소재가 없어도 · 4편 묶음 <b>150,000원</b></p>
+          <p class="per">소재가 없어도 · 4편 묶음 <b>180,000원</b></p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><span class="clear">AI 이미지·영상 생성</span>부터 시작</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>AI 성우 더빙 · <span class="clear">모션</span> 포함</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>기획·대본 · 편집까지 <span class="clear">일괄</span></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>4편 묶음 <span class="clear">150,000원</span> · 1편당 37,500원</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>4편 묶음 <span class="clear">180,000원</span> · 1편당 45,000원</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>대본 확정 후 <span class="clear">2~3일</span> 납품</span></li>
           </ul>
           <a class="btn btn-ghost" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카톡으로 신청</a>
@@ -1245,6 +1260,42 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
     </div>
   </section>
 
+  <!-- DETAIL CARDS -->
+  <section class="section" id="cards" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Detail Card · 5장 요약</span>
+        <h2>한 장으로 보는 <span class="gold">제이콥 스튜디오</span></h2>
+        <p>실적·단가·촬영 가이드·진행 절차·후기를 <b>1080×1080 카드 5장</b>으로 정리했습니다. 카드를 누르면 원본 크기로 열려 그대로 저장할 수 있습니다.</p>
+      </div>
+
+      <div class="card-rail reveal" role="list" aria-label="제이콥 스튜디오 상세 카드 5장">
+        <a class="dcard" role="listitem" href="assets/img/detail_usp_1x1.jpg" target="_blank" rel="noopener">
+          <span class="dcard-img"><img src="assets/img/detail_usp_1x1.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="왜 제이콥 스튜디오인가 — 단일 쇼츠 최고 조회수 197만, 구독자 이틀 만에 1,000명 증가, 15초 시안 먼저, 대본 확정 후 1~2일 납품"></span>
+          <span class="dcard-cap"><b>01</b><span>왜 제이콥 스튜디오인가</span><em>USP · 실적</em></span>
+        </a>
+        <a class="dcard" role="listitem" href="assets/img/detail_price_1x1.jpg" target="_blank" rel="noopener">
+          <span class="dcard-img"><img src="assets/img/detail_price_1x1.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="투명 단가표 — 자료제공 숏폼 30,000원, AI 광고영상 50,000원, 15초 시안 체험 9,900원(본편 진행 시 전액 차감)"></span>
+          <span class="dcard-cap"><b>02</b><span>투명 단가표</span><em>가격</em></span>
+        </a>
+        <a class="dcard" role="listitem" href="assets/img/detail_6cuts_1x1.jpg" target="_blank" rel="noopener">
+          <span class="dcard-img"><img src="assets/img/detail_6cuts_1x1.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="휴대폰 6컷 촬영 가이드 — 첫 2초를 잡을 컷, 메뉴·제품 클로즈업, 다른 각도, 손이 움직이는 장면, 완성·전달 장면, 매장 외관·로고"></span>
+          <span class="dcard-cap"><b>03</b><span>사장님 6컷 촬영 가이드</span><em>촬영</em></span>
+        </a>
+        <a class="dcard" role="listitem" href="assets/img/detail_process_1x1.jpg" target="_blank" rel="noopener">
+          <span class="dcard-img"><img src="assets/img/detail_process_1x1.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="진행 절차 4단계 — 사진·영상 보내기, 15초 시안 먼저, 본편 진행 결정, 1~2일 내 1080×1920 mp4 납품"></span>
+          <span class="dcard-cap"><b>04</b><span>진행 절차 4단계</span><em>프로세스</em></span>
+        </a>
+        <a class="dcard" role="listitem" href="assets/img/detail_reviews_1x1.jpg" target="_blank" rel="noopener">
+          <span class="dcard-img"><img src="assets/img/detail_reviews_1x1.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="실제 고객 후기 — 번개장터 2건·크몽 1건, 세 건 모두 별점 5.0. 닉네임과 아이디는 가림 처리"></span>
+          <span class="dcard-cap"><b>05</b><span>실제 고객 후기</span><em>후기 · 5.0</em></span>
+        </a>
+      </div>
+
+      <p class="card-note reveal">카드 원본 규격 <b>1080×1080</b> · 좌우 15% 여백 안에만 문구를 넣어 어디에 올려도 잘리지 않습니다. 번개장터·당근·크몽·네이버 카페 상세 설명에도 그대로 쓸 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section" id="faq" style="padding-top:0">
     <div class="wrap">
@@ -1271,7 +1322,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 calc(96px + env(safe-area
         </details>
         <details>
           <summary>여러 편을 한 번에 맡기면 유리한가요?</summary>
-          <p>네. 4편을 묶으면 <b>100,000원</b>(1편당 25,000원)으로 1편씩 맡기실 때보다 낮아집니다. AI 광고영상도 4편 묶음이 <b>150,000원</b>입니다.</p>
+          <p>네. 4편을 묶으면 <b>100,000원</b>(1편당 25,000원)으로 1편씩 맡기실 때보다 낮아집니다. AI 광고영상도 4편 묶음이 <b>180,000원</b>입니다.</p>
         </details>
         <details>
           <summary>결제와 일정은 어떻게 되나요?</summary>
