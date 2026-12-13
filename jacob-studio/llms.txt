@@ -5,6 +5,9 @@
 ## 핵심 페이지
 - [결혼식 식전영상 · 돌잔치 성장영상](https://jacob200524-del.github.io/jacob-studio/wedding/): 컨셉 8종 샘플, 패키지 가격, 제작 기간, 자주 묻는 질문
 - [릴스·쇼츠 편집](https://jacob200524-del.github.io/jacob-studio/): 스타일별 샘플, 편집만·다 맡기기 가격
+- [결혼식 식전영상 가격](https://jacob200524-del.github.io/jacob-studio/wedding/price/): 구성별 가격표와 작업일
+- [돌잔치 성장영상 가격](https://jacob200524-del.github.io/jacob-studio/wedding/dol-price/): 구성별 가격표와 작업일
+- [가게 릴스 편집 가격](https://jacob200524-del.github.io/jacob-studio/reels-price/): 편집만·다 맡기기 가격표
 
 ## 가격
 - 결혼식 식전영상(약 3분, 사진·영상 60장까지): 79,000원 / 세로본·문구 맞춤 포함 99,000원 / 식중영상 1편 포함 119,000원. 작업일 3일(119,000원 구성 4일), 24시간 빠른 제작 +30,000원
