@@ -140,7 +140,7 @@ a{color:inherit;text-decoration:none}
 .card[hidden]{display:none}
 
 .thumb{position:relative;aspect-ratio:9/16;background:#050608;overflow:hidden}
-.card.wide .thumb{aspect-ratio:16/9}
+.card.wide .thumb,.thumb.wide{aspect-ratio:16/9}
 .thumb img.poster{width:100%;height:100%;object-fit:cover}
 .thumb video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;
@@ -210,6 +210,14 @@ a{color:inherit;text-decoration:none}
 .structure{margin-top:9px;display:inline-block;font-size:11.5px;letter-spacing:.01em;color:var(--mute)}
 .structure::before{content:"↳ ";color:rgba(232,200,142,.75)}
 
+/* ── wide(16:9) section ── */
+.wide-sec{margin-top:clamp(48px,7vw,86px)}
+.sec-head{max-width:660px}
+.sec-head span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.sec-head h2{margin-top:10px;font-size:clamp(21px,3.4vw,30px);line-height:1.28;letter-spacing:-.025em;font-weight:800}
+.sec-head p{margin-top:9px;font-size:14px;color:var(--sub)}
+.wide-sec .grid{margin-top:22px}
+
 /* ── footer ── */
 .foot{border-top:1px solid var(--line);margin-top:clamp(46px,7vw,84px);padding:34px 0 52px}
 .foot p{font-size:12.5px;color:var(--mute);line-height:1.8;max-width:660px}
@@ -249,7 +257,7 @@ a{color:inherit;text-decoration:none}
         <span>편당 <b>12초~1분34초</b></span>
       </div>
 
-      <p class="hint rv">카드를 <b>탭하면 바로 재생</b>됩니다. (소리 포함)<br>맨 위 10편은 가게 분위기별 <b>스타일 샘플</b>, 그다음 3편은 <b>AI로 만든 샘플</b>입니다.</p>
+      <p class="hint rv">카드를 <b>탭하면 바로 재생</b>됩니다. (소리 포함)<br>맨 위 10편은 가게 분위기별 <b>스타일 샘플</b>, 그다음 3편은 <b>AI로 만든 샘플</b>이고, 맨 아래에는 예식장 스크린용 <b>가로 16:9 6편</b>이 있습니다.</p>
     </div>
   </section>
 
@@ -687,66 +695,6 @@ a{color:inherit;text-decoration:none}
           <span class="structure">챕터 카드 → 캐릭터 소개 → 만남 장면</span>
         </div>
       </article>
-      <!-- W9 -->
-      <article class="card rv wide" data-cat="wedding">
-        <div class="thumb wide">
-          <img class="poster" src="assets/poster/pwm1.jpg" alt="" loading="lazy" decoding="async">
-          <video data-src="assets/video/wm1.mp4" playsinline preload="none"></video>
-          <span class="badge">웨딩 식중영상</span><span class="dur">0:47</span>
-          <button class="play" type="button" aria-label="부모님 감사영상 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
-          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <div class="body">
-          <div class="title"><b>목소리 편지</b><span>식중영상</span></div>
-          <p class="hook">직접 녹음한 목소리에 맞춰 손글씨 편지가 써져요</p>
-          <span class="structure">옛 사진 연도 넘김 → 손글씨 편지 → 목소리</span>
-        </div>
-      </article>
-      <!-- W10 -->
-      <article class="card rv wide" data-cat="wedding">
-        <div class="thumb wide">
-          <img class="poster" src="assets/poster/pwm2.jpg" alt="" loading="lazy" decoding="async">
-          <video data-src="assets/video/wm2.mp4" playsinline preload="none"></video>
-          <span class="badge">웨딩 식전영상</span><span class="dur">0:28</span>
-          <button class="play" type="button" aria-label="폰 화면 오프닝 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
-          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <div class="body">
-          <div class="title"><b>폰 화면 오프닝</b><span>식전영상</span></div>
-          <p class="hook">잠금화면 알림부터 ‘밀어서 입장하기’까지</p>
-          <span class="structure">알림 팝업 → 밀어서 입장 → 타이틀</span>
-        </div>
-      </article>
-      <!-- W11 -->
-      <article class="card rv wide" data-cat="wedding">
-        <div class="thumb wide">
-          <img class="poster" src="assets/poster/pwm3.jpg" alt="" loading="lazy" decoding="async">
-          <video data-src="assets/video/wm3.mp4" playsinline preload="none"></video>
-          <span class="badge">웨딩 입장영상</span><span class="dur">0:27</span>
-          <button class="play" type="button" aria-label="신랑 입장 예고편 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
-          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <div class="body">
-          <div class="title"><b>신랑 입장 예고편</b><span>입장 영상</span></div>
-          <p class="hook">액션 영화 예고편에 3·2·1 카운트다운</p>
-          <span class="structure">예고편 카드 → 카운트다운 → 입장</span>
-        </div>
-      </article>
-      <!-- W12 -->
-      <article class="card rv wide" data-cat="wedding">
-        <div class="thumb wide">
-          <img class="poster" src="assets/poster/pwm4.jpg" alt="" loading="lazy" decoding="async">
-          <video data-src="assets/video/wm4.mp4" playsinline preload="none"></video>
-          <span class="badge">웨딩 포스터</span><span class="dur">0:20</span>
-          <button class="play" type="button" aria-label="무빙포스터 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
-          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <div class="body">
-          <div class="title"><b>무빙포스터</b><span>포스터 반복</span></div>
-          <p class="hook">영화 포스터처럼 움직이는 반복 영상</p>
-          <span class="structure">포스터 레이아웃 → 느린 무브먼트 반복</span>
-        </div>
-      </article>
       <!-- 11 -->
       <article class="card rv" data-cat="dol">
         <div class="thumb">
@@ -777,8 +725,79 @@ a{color:inherit;text-decoration:none}
           <span class="structure">속보 스팅 → 자막바 헤드라인 → 티커</span>
         </div>
       </article>
+    </div>
+  </section>
+  <section class="wrap wide-sec" id="wide-sec">
+    <div class="sec-head">
+      <span>가로 16:9</span>
+      <h2>예식장·행사장 스크린에 띄우는 가로 영상</h2>
+      <p>세로가 아닌 16:9 비율로 만든 웨딩·돌잔치 샘플 6편입니다.</p>
+    </div>
+    <div class="grid" id="grid-wide">
+      <!-- W9 -->
+      <article class="card rv" data-cat="wedding">
+        <div class="thumb wide">
+          <img class="poster" src="assets/poster/pwm1.jpg" alt="" loading="lazy" decoding="async">
+          <video data-src="assets/video/wm1.mp4" playsinline preload="none"></video>
+          <span class="badge">웨딩 식중영상</span><span class="dur">0:47</span>
+          <button class="play" type="button" aria-label="부모님 감사영상 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
+          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="title"><b>목소리 편지</b><span>식중영상</span></div>
+          <p class="hook">직접 녹음한 목소리에 맞춰 손글씨 편지가 써져요</p>
+          <span class="structure">옛 사진 연도 넘김 → 손글씨 편지 → 목소리</span>
+        </div>
+      </article>
+
+      <!-- W10 -->
+      <article class="card rv" data-cat="wedding">
+        <div class="thumb wide">
+          <img class="poster" src="assets/poster/pwm2.jpg" alt="" loading="lazy" decoding="async">
+          <video data-src="assets/video/wm2.mp4" playsinline preload="none"></video>
+          <span class="badge">웨딩 식전영상</span><span class="dur">0:28</span>
+          <button class="play" type="button" aria-label="폰 화면 오프닝 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
+          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="title"><b>폰 화면 오프닝</b><span>식전영상</span></div>
+          <p class="hook">잠금화면 알림부터 ‘밀어서 입장하기’까지</p>
+          <span class="structure">알림 팝업 → 밀어서 입장 → 타이틀</span>
+        </div>
+      </article>
+      <!-- W11 -->
+      <article class="card rv" data-cat="wedding">
+        <div class="thumb wide">
+          <img class="poster" src="assets/poster/pwm3.jpg" alt="" loading="lazy" decoding="async">
+          <video data-src="assets/video/wm3.mp4" playsinline preload="none"></video>
+          <span class="badge">웨딩 입장영상</span><span class="dur">0:27</span>
+          <button class="play" type="button" aria-label="신랑 입장 예고편 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
+          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="title"><b>신랑 입장 예고편</b><span>입장 영상</span></div>
+          <p class="hook">액션 영화 예고편에 3·2·1 카운트다운</p>
+          <span class="structure">예고편 카드 → 카운트다운 → 입장</span>
+        </div>
+      </article>
+
+      <!-- W12 -->
+      <article class="card rv" data-cat="wedding">
+        <div class="thumb wide">
+          <img class="poster" src="assets/poster/pwm4.jpg" alt="" loading="lazy" decoding="async">
+          <video data-src="assets/video/wm4.mp4" playsinline preload="none"></video>
+          <span class="badge">웨딩 포스터</span><span class="dur">0:20</span>
+          <button class="play" type="button" aria-label="무빙포스터 샘플 재생"><span class="play-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg></span></button>
+          <button class="stop" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="title"><b>무빙포스터</b><span>포스터 반복</span></div>
+          <p class="hook">영화 포스터처럼 움직이는 반복 영상</p>
+          <span class="structure">포스터 레이아웃 → 느린 무브먼트 반복</span>
+        </div>
+      </article>
       <!-- D1 -->
-      <article class="card rv wide" data-cat="dol">
+      <article class="card rv" data-cat="dol">
         <div class="thumb wide">
           <img class="poster" src="assets/poster/pwd1.jpg" alt="" loading="lazy" decoding="async">
           <video data-src="assets/video/wd1.mp4" playsinline preload="none"></video>
@@ -793,7 +812,7 @@ a{color:inherit;text-decoration:none}
         </div>
       </article>
       <!-- D4 -->
-      <article class="card rv wide" data-cat="dol">
+      <article class="card rv" data-cat="dol">
         <div class="thumb wide">
           <img class="poster" src="assets/poster/pwd4.jpg" alt="" loading="lazy" decoding="async">
           <video data-src="assets/video/wd4.mp4" playsinline preload="none"></video>
@@ -807,7 +826,6 @@ a{color:inherit;text-decoration:none}
           <span class="structure">속보 스팅 → 성장 기록 → 부모 인터뷰</span>
         </div>
       </article>
-
     </div>
   </section>
 </main>
@@ -822,7 +840,8 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
   var grid = document.getElementById('grid');
-  var cards = [].slice.call(grid.querySelectorAll('.card'));
+  var cards = [].slice.call(document.querySelectorAll('.card[data-cat]'));
+  var wideSec = document.getElementById('wide-sec');
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var countEl = document.getElementById('count');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -891,6 +910,10 @@ a{color:inherit;text-decoration:none}
       }
     });
     countEl.textContent = shown + ' SAMPLES';
+    if(wideSec){
+      var wideShown = wideSec.querySelectorAll('.card[data-cat]:not([hidden])').length;
+      if(wideShown) wideSec.removeAttribute('hidden'); else wideSec.setAttribute('hidden','');
+    }
   }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
