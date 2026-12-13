@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jacob200524-del.github.io/jacob-studio/sitemap.xml
