@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 아기 뉴스 속보 만들기 | 제이콥 스튜디오</title>
+<meta name="description" content="아기 이름과 사진을 넣으면 첫 생일·백일 뉴스 속보 카드가 바로 만들어져요. 사진은 휴대폰 밖으로 나가지 않아요.">
+<meta property="og:title" content="우리 아기가 뉴스 속보에 나왔어요">
+<meta property="og:description" content="이름과 사진만 넣으면 속보 카드가 바로 완성돼요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jacob200524-del.github.io/jacob-studio/baby-news/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0b1a4a;--red:#d0021b;--line:#d9dee9;--ink:#141a2c;--sub:#56607a}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#f3f5fa;line-height:1.55;word-break:keep-all}
+header{background:var(--navy);color:#fff;padding:26px 20px 22px}
+.in{max-width:1000px;margin:0 auto}
+h1{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(28px,7vw,44px);line-height:1.2}
+header p{margin-top:8px;color:#cdd6f2;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:22px 20px 40px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+canvas{width:100%;display:block;border-radius:10px;box-shadow:0 8px 28px rgba(11,26,74,.22);touch-action:pan-y;cursor:grab}
+.f{display:block;margin-bottom:16px}
+.f>span,legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible,label.file:focus-within{outline:3px solid #6f8cff;outline-offset:2px}
+fieldset{border:0;margin-bottom:16px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.opt input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.opt input:focus-visible+span{outline:3px solid #6f8cff;outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:8px;cursor:pointer;text-decoration:none;padding:10px 16px}
+.b1{background:var(--red);color:#fff}.b2{background:#fff;color:var(--navy);border:2px solid var(--navy)}.b3{background:#fee500;color:#191600}
+label.file{margin-bottom:8px}label.file input{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tip{font-size:14px;color:var(--sub)}
+#zoomBox{margin:10px 0 18px}#zoom{width:100%;accent-color:var(--navy)}
+.next{background:#fff;border-top:1px solid var(--line)}
+.next .in{padding:34px 20px 40px}
+.next h2{font-size:24px;font-weight:900;line-height:1.35}
+.next p{margin:8px 0 16px;color:var(--sub)}
+video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:16/9}
+.next .row{max-width:560px}
+footer{padding:20px;text-align:center;font-size:13px;color:var(--sub)}
+@media(min-width:820px){main{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;padding-top:34px}.prev{position:sticky;top:20px;align-self:start}.next .in{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}}
+</style></head><body>
+<header><div class="in"><h1>우리 아기 뉴스 속보 만들기</h1><p>이름과 사진을 넣으면 속보 카드가 바로 나와요. 사진은 이 기기 안에서만 쓰이고 어디로도 보내지 않아요.</p></div></header>
+<main>
+<div class="prev"><canvas id="c" width="1080" height="1350" role="img" aria-label="만들어진 속보 카드 미리보기"></canvas>
+<div class="row"><button class="btn b2" id="again" type="button">다른 뉴스로</button><button class="btn b1" id="save" type="button">카드 저장하기</button></div></div>
+<form onsubmit="return false">
+<label class="btn b2 file">아기 사진 고르기<input type="file" id="photo" accept="image/*"></label>
+<div id="zoomBox"><label class="tip" for="zoom">사진 크기 (카드 위에서 끌면 위치가 바뀌어요)</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
+<label class="f"><span>아기 이름</span><input type="text" id="name" maxlength="8" value="김하준" autocomplete="off"></label>
+<fieldset><legend>호칭</legend><div class="opt"><label><input type="radio" name="h" value="군" checked><span>군</span></label><label><input type="radio" name="h" value="양"><span>양</span></label></div></fieldset>
+<fieldset><legend>무슨 날인가요</legend><div class="opt"><label><input type="radio" name="e" value="첫 생일" checked><span>첫 생일</span></label><label><input type="radio" name="e" value="백일"><span>백일</span></label><label><input type="radio" name="e" value=""><span>그냥 오늘</span></label></div></fieldset>
+<label class="f"><span>제일 좋아하는 간식</span><input type="text" id="snack" maxlength="8" value="딸기" autocomplete="off"></label>
+<label class="f"><span>요즘 자주 하는 행동</span><input type="text" id="act" maxlength="10" value="첫걸음마" autocomplete="off" placeholder="예: 뒤집기, 박수 치기"></label>
+</form>
+</main>
+<section class="next"><div class="in">
+<video controls preload="none" playsinline poster="../wedding/img/kdo.jpg" src="../wedding/video/kdo.mp4"></video>
+<div><h2>이 뉴스를 돌잔치 스크린에 틀면 이렇게 됩니다</h2><p>사진과 영상을 보내 주시면 아기 이야기로 헤드라인을 써서 1분 오프닝이나 4분 본편으로 만들어 드려요. 1분 오프닝은 49,000원입니다.</p>
+<div class="row"><a class="btn b2" href="../wedding/#dol">샘플 더 보기</a><a class="btn b3" href="https://open.kakao.com/o/sBIoHNZi">카톡으로 문의</a></div></div>
+</div></section>
+<footer>화면 속 뉴스는 재미로 만든 가상 뉴스예요. 예시 사진은 무료 이미지입니다. © Jacob Studio</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=1080,H=1350,PH=1000;
+var img=new Image(),z=1,ox=0,oy=0,n=0;
+function jong(s){var k=s.charCodeAt(s.length-1)-44032;return k>=0&&k<11172&&k%28>0}
+function val(id,d){return $(id).value.trim()||d}
+function rad(q){return document.querySelector('input[name='+q+']:checked').value}
+function news(){
+ var nm=val('name','우리 아기'),h=$('name').value.trim()?' '+rad('h'):'',e=rad('e'),s=val('snack','과일'),a=val('act','첫걸음마');
+ var full=nm+h,L=[];
+ if(e)L.push(['단독',full+', 오늘 '+e+' 맞아','온 가족 환호… 축하 인사 줄 이어']);
+ L.push(['경제','우리 집 '+s+' 소비량, 역대 최고치',full+' "더 주세요" 눈빛 포착']);
+ L.push(['속보',full+', '+a+' 성공','현장 지켜본 가족들 "한 번만 더"']);
+ L.push(['날씨','오늘 거실, 하루 종일 맑음',full+' 웃음 영향… 낮잠 뒤 더 맑아']);
+ L.push(['문화',full+' 사진전, 가족 단톡방서 개막','할머니 "모든 작품이 대표작"']);
+ L.push(['사회',s+(jong(s)?'을':'를')+' 향한 집념, 결국 통했다',full+' 오늘도 한 접시 비워']);
+ return L;
+}
+function fit(t,max,size,font){do{x.font=font.replace('$',size);if(x.measureText(t).width<=max)break;size-=2}while(size>24);return size}
+var BH="$px 'Black Han Sans','Noto Sans KR',sans-serif",NS="700 $px 'Noto Sans KR',sans-serif";
+function draw(){
+ x.fillStyle='#0b1a4a';x.fillRect(0,0,W,H);
+ if(img.naturalWidth){
+  var k=Math.max(W/img.naturalWidth,PH/img.naturalHeight)*z,w=img.naturalWidth*k,h=img.naturalHeight*k;
+  ox=Math.max(-(w-W)/2,Math.min((w-W)/2,ox));oy=Math.max(-(h-PH)/2,Math.min((h-PH)/2,oy));
+  x.save();x.beginPath();x.rect(0,0,W,PH);x.clip();x.drawImage(img,(W-w)/2+ox,(PH-h)/2+oy,w,h);x.restore();
+ }
+ x.textBaseline='middle';x.textAlign='left';
+ x.fillStyle='#d0021b';x.fillRect(40,40,150,62);x.fillStyle='#fff';x.font="900 36px 'Noto Sans KR',sans-serif";x.textAlign='center';x.fillText('LIVE',115,73);
+ var d=new Date(),ds=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';
+ x.font="700 32px 'Noto Sans KR',sans-serif";var dw=x.measureText(ds).width+40;x.fillStyle='rgba(11,26,74,.88)';x.fillRect(W-40-dw,40,dw,62);x.fillStyle='#fff';x.fillText(ds,W-40-dw/2,73);
+ var L=news(),q=L[n%L.length];
+ x.fillStyle='#d0021b';x.fillRect(0,PH-52,230,104);x.fillStyle='#fff';x.font=BH.replace('$',62);x.fillText(q[0],115,PH+3);
+ x.textAlign='right';x.fillStyle='#8fa0d6';x.font="500 26px 'Noto Sans KR',sans-serif";x.fillText('제이콥 스튜디오',W-40,PH+32);
+ x.textAlign='left';x.fillStyle='#fff';fit(q[1],W-96,92,BH);x.fillText(q[1],48,PH+128);
+ x.fillStyle='#cdd6f2';fit(q[2],W-96,42,NS);x.fillText(q[2],48,PH+212);
+ x.fillStyle='#ffd400';x.fillRect(0,H-78,190,78);x.fillStyle='#0b1a4a';x.font="900 38px 'Noto Sans KR',sans-serif";x.fillText('NEWS',38,H-38);
+ x.fillStyle='#fff';x.fillRect(190,H-78,W-190,78);x.fillStyle='#141a2c';
+ var t=L.filter(function(v){return v!==q}).map(function(v){return v[1]}).join('   |   ');
+ x.save();x.beginPath();x.rect(214,H-78,W-214,78);x.clip();x.font="700 32px 'Noto Sans KR',sans-serif";x.fillText(t,222,H-38);x.restore();
+}
+$('photo').onchange=function(e){var f=e.target.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){img=i;z=1;ox=oy=0;$('zoom').value=1;c.style.touchAction='none';draw()};i.onerror=function(){alert('이 사진은 열 수 없어요. JPG나 PNG 사진으로 골라 주세요.')};i.src=u};
+$('zoom').oninput=function(){z=+this.value;draw()};
+$('again').onclick=function(){n++;draw()};
+document.querySelector('form').addEventListener('input',draw);
+var p=null;
+c.onpointerdown=function(e){p=[e.clientX,e.clientY,ox,oy];c.setPointerCapture(e.pointerId)};
+c.onpointermove=function(e){if(!p)return;var r=W/c.clientWidth;ox=p[2]+(e.clientX-p[0])*r;oy=p[3]+(e.clientY-p[1])*r;draw()};
+c.onpointerup=c.onpointercancel=function(){p=null};
+$('save').onclick=function(){c.toBlob(function(b){
+ var f=new File([b],'우리아기_속보.png',{type:'image/png'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();
+},'image/png')};
+img.onload=draw;img.src='sample.jpg';draw();
+if(document.fonts){Promise.all([document.fonts.load("60px 'Black Han Sans'",'속보'+$('name').value),document.fonts.load("700 32px 'Noto Sans KR'",'가')]).then(draw);document.fonts.ready.then(draw);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',draw)}
+})();
+</script></body></html>
