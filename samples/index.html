@@ -61,10 +61,30 @@ a{color:inherit;text-decoration:none}
 /* ── top ── */
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
-.mark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;letter-spacing:.14em}
+.mark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;letter-spacing:.14em;transition:opacity .2s var(--ease)}
+.mark:hover{opacity:.75}
 .mark i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 12px rgba(232,200,142,.7)}
 .mark span{color:var(--sub);font-weight:500;letter-spacing:.18em;font-size:11px}
 .top .tag{font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+
+/* ── B2B 전환 바 (?mode=b2b 로 들어왔을 때만 표시) ── */
+.b2b{display:none;background:linear-gradient(90deg,rgba(232,200,142,.15),rgba(232,200,142,.045));border-bottom:1px solid rgba(232,200,142,.24)}
+.b2b.bottom{border-bottom:0;border-top:1px solid rgba(232,200,142,.24)}
+.b2b.on{display:block}
+.b2b .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;padding-top:11px;padding-bottom:11px}
+.b2b p{font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.b2b p b{color:var(--gold);font-weight:700}
+.b2b .acts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.b2b a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.b2b a.k{background:var(--gold);border:1px solid var(--gold);color:#12100B}
+.b2b a.k:hover{transform:translateY(-1px);background:#F3DCB2}
+.b2b a.p{border:1px solid rgba(232,200,142,.5);color:var(--gold)}
+.b2b a.p:hover{background:rgba(232,200,142,.12)}
+@media(max-width:640px){
+  .b2b p{font-size:12.5px}
+  .b2b .acts{margin-left:0;width:100%}
+  .b2b a{flex:1 1 0;min-height:42px;padding:0 10px;font-size:12px}
+}
 
 /* ── hero ── */
 .hero{padding:clamp(38px,7vw,72px) 0 clamp(24px,4vw,38px)}
@@ -243,10 +263,12 @@ a{color:inherit;text-decoration:none}
 
 <header class="top">
   <div class="wrap">
-    <div class="mark"><i></i>JACOB STUDIO <span>/ VIDEO</span></div>
+    <a class="mark" href="/jacob-studio/" aria-label="제이콥 스튜디오 메인 페이지로 이동"><i></i>JACOB STUDIO <span>/ VIDEO</span></a>
     <div class="tag">Portfolio</div>
   </div>
 </header>
+
+<div class="b2b" id="b2bTop" aria-label="제작 문의 안내"></div>
 
 <main>
   <section class="hero">
@@ -834,9 +856,12 @@ a{color:inherit;text-decoration:none}
   </section>
 </main>
 
+<div class="b2b bottom" id="b2bBottom" aria-label="제작 문의 안내"></div>
+
 <footer class="foot">
   <div class="wrap">
-    <p>샘플 영상은 포트폴리오용으로 제작한 가상 브랜드 예시입니다. 실제 의뢰 작업물과 브랜드는 비공개로 진행합니다. 실사 스타일 샘플은 상업적으로 쓸 수 있는 무료 스톡 영상으로 편집했고, AI 샘플은 AI 이미지로 만들었습니다. 웨딩 샘플 속 인물은 AI로 생성한 가상 인물이며, 돌잔치 샘플은 무료 스톡 사진·영상에 가상의 이름을 넣었습니다.</p>
+    <p>
+      <a href="/jacob-studio/" style="color:var(--sub);border-bottom:1px solid rgba(232,200,142,.3)">제이콥 스튜디오</a> · 샘플 영상은 포트폴리오용으로 제작한 가상 브랜드 예시입니다. 실제 의뢰 작업물과 브랜드는 비공개로 진행합니다. 실사 스타일 샘플은 상업적으로 쓸 수 있는 무료 스톡 영상으로 편집했고, AI 샘플은 AI 이미지로 만들었습니다. 웨딩 샘플 속 인물은 AI로 생성한 가상 인물이며, 돌잔치 샘플은 무료 스톡 사진·영상에 가상의 이름을 넣었습니다.</p>
     <p class="copy">&copy; 2026 Jacob Studio</p>
   </div>
 </footer>
@@ -940,6 +965,22 @@ a{color:inherit;text-decoration:none}
       io.observe(el);
     });
   }
+
+  /* ── B2B 모드: ?mode=b2b 로 들어온 경우에만 문의 바를 그리고 띄운다 ── */
+  try{
+    var mode = new URLSearchParams(location.search).get('mode');
+    if(mode && mode.toLowerCase() === 'b2b'){
+      var b2bHtml = '<div class="wrap"><p>편집만 <b>3만</b> · 다 맡기기 <b>5만</b> · <b>1~2일</b> 납품</p>'
+        + '<div class="acts">'
+        + '<a class="k" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카카오 오픈채팅 문의</a>'
+        + '<a class="p" href="/jacob-studio/">전체 가격표 보기</a>'
+        + '</div></div>';
+      [].slice.call(document.querySelectorAll('.b2b')).forEach(function(el){
+        el.innerHTML = b2bHtml;
+        el.classList.add('on');
+      });
+    }
+  }catch(e){}
 
   /* ── sticky filter shadow ── */
   var filters = document.getElementById('filters');

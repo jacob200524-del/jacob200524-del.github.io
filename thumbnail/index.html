@@ -12,6 +12,9 @@
 *{box-sizing:border-box;margin:0}
 body{background:#07080A;color:#E9E6E0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:56px 5vw 80px}
 header{max-width:1200px;margin:0 auto 36px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.18em;color:#E8C88E;margin-bottom:16px;transition:opacity .2s}
+.brand:hover{opacity:.75}
+.brand i{width:7px;height:7px;border-radius:50%;background:#E8C88E;display:block}
 .k{color:#E8C88E;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 h1{font-size:clamp(26px,4vw,40px);margin:10px 0 8px;font-weight:800}
 p.s{color:#9A968E;font-size:15px}
@@ -23,14 +26,28 @@ figcaption{font-size:13px;color:#8C887F;margin-top:8px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
 #lb img{max-width:100%;max-height:100%;border-radius:8px}
 footer{max-width:1200px;margin:48px auto 0;color:#6E6A63;font-size:13px}
+footer a{color:#9A968E;border-bottom:1px solid rgba(232,200,142,.3)}
+/* B2B 전환 바 (?mode=b2b 로 들어왔을 때만 표시) */
+.b2b{display:none;background:linear-gradient(90deg,rgba(232,200,142,.14),rgba(232,200,142,.04));border-top:1px solid rgba(232,200,142,.24);border-bottom:1px solid rgba(232,200,142,.24);margin:0 0 34px;padding:12px 5vw}
+.b2b.on{display:block}
+.b2b .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}
+.b2b p{font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:#E9E6E0}
+.b2b p b{color:#E8C88E}
+.b2b .acts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.b2b a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b2b a.k{background:#E8C88E;border:1px solid #E8C88E;color:#12100B}
+.b2b a.p{border:1px solid rgba(232,200,142,.5);color:#E8C88E}
+@media(max-width:640px){.b2b p{font-size:12.5px}.b2b .acts{margin-left:0;width:100%}.b2b a{flex:1 1 0;padding:0 10px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
+<a class="brand" href="/jacob-studio/" aria-label="제이콥 스튜디오 메인 페이지로 이동"><i></i>JACOB STUDIO</a>
 <div class="k">YouTube Thumbnail Portfolio</div>
 <h1>유튜브 썸네일 포트폴리오</h1>
 <p class="s">장르별 유튜브 썸네일 샘플입니다. 클릭하면 크게 볼 수 있습니다.</p>
 </header>
+<div class="b2b" id="b2bBar" aria-label="제작 문의 안내"></div>
 <main class="g">
 <figure><img src="img/t11.jpg" alt="AI 비즈니스 유튜브 썸네일" loading="lazy"><figcaption>AI 비즈니스 (실제 채널)</figcaption></figure>
     <figure><img src="img/t12.jpg" alt="AI 비즈니스 유튜브 썸네일" loading="lazy"><figcaption>AI 비즈니스 (실제 채널)</figcaption></figure>
@@ -45,12 +62,13 @@ footer{max-width:1200px;margin:48px auto 0;color:#6E6A63;font-size:13px}
 <figure><img src="img/t09.jpg" alt="연애 썰 유튜브 썸네일" loading="lazy"><figcaption>연애 썰</figcaption></figure>
 <figure><img src="img/t10.jpg" alt="요리 유튜브 썸네일" loading="lazy"><figcaption>요리</figcaption></figure>
 </main>
-<footer>Jacob Studio</footer>
+<footer>Jacob Studio · <a href="/jacob-studio/">사이트 메인과 가격표</a></footer>
 <div id="lb"><img alt=""></div>
 <script>
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{li.src=i.src;lb.style.display='flex'});
 lb.onclick=()=>lb.style.display='none';
+try{if((new URLSearchParams(location.search).get('mode')||'').toLowerCase()==='b2b'){const h='<div class="in"><p>편집만 <b>3만</b> · 다 맡기기 <b>5만</b> · <b>1~2일</b> 납품</p><div class="acts"><a class="k" href="https://open.kakao.com/o/sBIoHNZi" target="_blank" rel="noopener">카카오 오픈채팅 문의</a><a class="p" href="/jacob-studio/">전체 가격표 보기</a></div></div>';document.querySelectorAll('.b2b').forEach(e=>{e.innerHTML=h;e.classList.add('on')})}}catch(e){}
 </script>
 </body>
 </html>
