@@ -1,4 +1,29 @@
+# 제이콥 스튜디오 하위 경로 — 검색엔진·AI 검색 크롤러 허용
+# AI 요약 문서: https://jacob200524-del.github.io/llms.txt
+
 User-agent: *
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://jacob200524-del.github.io/jacob-studio/sitemap.xml
+Sitemap: https://jacob200524-del.github.io/sitemap.xml

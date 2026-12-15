@@ -1,5 +1,61 @@
+# 제이콥 스튜디오 (Jacob Studio) — 검색엔진·AI 검색 크롤러 허용
+# AI 요약 문서: /llms.txt · /llms-full.txt
+
 User-agent: *
 Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+# IndexNow key: /f0142f810a27422fbf4f02c6b600b700.txt
 
 Sitemap: https://jacob200524-del.github.io/sitemap.xml
 Sitemap: https://jacob200524-del.github.io/jacob-studio/sitemap.xml
