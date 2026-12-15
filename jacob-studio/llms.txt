@@ -5,6 +5,7 @@
 ## 핵심 페이지
 - [릴스·쇼츠 편집](https://jacob200524-del.github.io/jacob-studio/): 스타일 13종 샘플, 편집만·다 맡기기 가격, 납기 1~2일
 - [릴스·쇼츠 편집 가격](https://jacob200524-del.github.io/jacob-studio/reels-price/): 구성별 가격표와 수정 횟수
+- [부천 숏폼 제작·릴스 편집](https://jacob200524-del.github.io/bucheon/): 부천시·인천·서울 서남권 지역 랜딩 — 업종별 8편 표, 가격표, FAQ 10문항(2026-12-16 기준)
 - [결혼식 식전영상 · 돌잔치 성장영상](https://jacob200524-del.github.io/jacob-studio/wedding/): 컨셉 8종 샘플, 패키지 가격, 제작 기간, 자주 묻는 질문
 - [결혼식 식전영상 가격](https://jacob200524-del.github.io/jacob-studio/wedding/price/): 구성별 가격표와 작업일
 - [돌잔치 성장영상 가격](https://jacob200524-del.github.io/jacob-studio/wedding/dol-price/): 구성별 가격표와 작업일
