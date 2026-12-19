@@ -60,3 +60,4 @@ Allow: /
 Sitemap: https://jacob200524-del.github.io/sitemap.xml
 Sitemap: https://jacob200524-del.github.io/jacob-studio/sitemap.xml
 Sitemap: https://jacob200524-del.github.io/wedding/sitemap.xml
+Sitemap: https://jacob200524-del.github.io/recipes-sitemap.xml
