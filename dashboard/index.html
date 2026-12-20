@@ -1,0 +1,55 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 수익 대시보드</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#e8eef4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;margin:4px 0}.sub{color:#93a4b3;font-size:13px;line-height:1.6}
+.card{background:#141b23;border:1px solid #22303d;border-radius:16px;padding:18px;margin-top:14px}
+.big{font-size:36px;font-weight:800;letter-spacing:-.5px}.usd{color:#7dd3a8;font-size:18px;font-weight:700;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{background:#141b23;border:1px solid #22303d;border-radius:14px;padding:14px}
+.stat b{font-size:22px;display:block}.stat span{color:#93a4b3;font-size:12px}
+.row{margin:16px 0}.rowtop{display:flex;justify-content:space-between;gap:10px;font-size:14px}.amt{font-weight:700;white-space:nowrap}
+.bar{height:10px;background:#22303d;border-radius:99px;overflow:hidden;margin-top:7px}.fill{height:100%;background:linear-gradient(90deg,#34d399,#38bdf8);border-radius:99px}
+.fill.reported{background:repeating-linear-gradient(45deg,#f59e0b 0 8px,#92600a 8px 16px)}
+.meta{color:#93a4b3;font-size:12px;line-height:1.55;margin-top:6px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;border:1px solid #33475a;color:#b9c9d6;margin-left:6px;vertical-align:2px}
+.tag.ok{color:#7dd3a8;border-color:#245c40}.tag.rep{color:#fbbf24;border-color:#6b4e12}.tag.unk{color:#fca5a5;border-color:#6b2a2a}
+li{font-size:13px;line-height:1.7;color:#c7d3de}ul{padding-left:18px;margin:8px 0}.foot{color:#71808e;font-size:12px;line-height:1.6;margin-top:18px}
+</style></head><body><div class="wrap" id="app">불러오는 중…</div>
+<script>
+/* 동기화 방법: data.json이 원본. http(s)에서는 data.json을 fetch해 최신값을 쓰고,
+   file:// 등 fetch 실패 시 아래 INLINE_DATA(같은 내용 복사본)를 쓴다.
+   숫자 수정 시 data.json과 INLINE_DATA를 함께 고칠 것. */
+const INLINE_DATA={"updated_at": "2026-12-20", "title": "우리 수익 대시보드", "exchange_rate": {"krw_per_usd": 1344.19, "as_of": "2026-12-20 11:36 UTC", "source": "Finnhub USD/KRW (browser.search finance, 2026-12-20 조회)", "status": "확인", "note": "data.json의 krw_per_usd를 바꾸면 환산이 다시 계산됨. 실제 환전액과 다를 수 있음"}, "summary_note": "합계는 금액이 확인된 실현분만 포함. 보고·예정·미확인 금액은 합계에서 제외.", "unwithdrawn": {"amount_krw": null, "label": "미확인", "source": "Outlier 출금 여부·크몽 정산 여부 메모리 미기록", "date": "2026-12-20", "status": "미확인"}, "channels": [{"name": "AI 트레이너 · Outlier", "amount_usd": 55.05, "amount_krw": null, "count": null, "count_label": "건수 미확인", "include_in_total": true, "status": "확인", "date": "2026-12-17", "source": "MEMORY.md / ai-trainer-platforms.md: Aether 누적 $55.05 확인 (12/19 추가 작업분 금액 미확인이라 제외)", "note": "12/19 Live Voice 작업 완료했으나 금액 이전과 같다고만 기록, 누적 미확인"}, {"name": "숏폼대행 · 외주 (크몽)", "amount_usd": null, "amount_krw": 34000, "count": 1, "count_label": "1건", "include_in_total": true, "status": "확인", "date": "2026-12-01", "source": "MEMORY.md: 크몽 첫 주문 식전영상 DELUXE 34,000원 거래 완료·리뷰", "note": "주문 금액 기준. 수수료 차감 후 실수령 미확인"}, {"name": "당근카페", "amount_usd": null, "amount_krw": 50000, "count": null, "count_label": "월 단위 보고", "include_in_total": false, "status": "보고", "date": "2026-12-10", "source": "MEMORY.md: 사용자 보고 매달 최소 5만원, 28일 사이클·상한 20만원", "note": "월 최소 보고액. 누적 실현액 미확인이라 합계 제외, 막대는 빗금 표시"}, {"name": "디지털상품스토어 · Gumroad", "amount_usd": 0, "amount_krw": null, "count": 0, "count_label": "판매 0건", "include_in_total": true, "status": "확인", "date": "2026-12-19", "source": "MEMORY.md: Gumroad 상품 22개, 판매 0건·수익 $0 (12/20 무료 PDF 5종 추가 등록). 2026-12-20 API 재조회는 timeout으로 실패", "note": "Pinterest 최근 7일 노출 1,122·외부 클릭 3·저장 4 (2026-12-19 확인, 수익 아님)"}, {"name": "블로그 원고료 · 브랜드커넥트", "amount_usd": null, "amount_krw": 0, "count": 0, "count_label": "확정 0건", "include_in_total": true, "status": "미확인", "date": "2026-12-20", "source": "MEMORY.md: SK증권 기자단 원고료 150,000원이나 제출 여부 미확인이라 제외. 브랜드커넥트 12월 건 2027-01-21 입금, 금액 미확인", "note": "150,000원은 합계에 넣지 않음"}, {"name": "앱테크 · 이벤트", "amount_usd": null, "amount_krw": 0, "count": 0, "count_label": "확정 수익 0건", "include_in_total": true, "status": "미확인", "date": "2026-12-19", "source": "MEMORY.md: 무한신청 누적 626건 보고(중복 검증 필요), 당첨·입금액 미확인", "note": "신청 건수는 수익이 아님"}, {"name": "공모전", "amount_usd": null, "amount_krw": 0, "count": 0, "count_label": "상금 확정 0건", "include_in_total": true, "status": "미확인", "date": "2026-12-19", "source": "MEMORY.md: AI 불씨 트랙1·2, 부산 평생교육 제출 완료. 결과·상금 미확정", "note": ""}, {"name": "기타 예정 · 젠다이브", "amount_usd": null, "amount_krw": 25000, "count": null, "count_label": "예정 1건", "include_in_total": false, "status": "미확인", "date": "2027-01-25", "source": "MEMORY.md: 25,000원(3.3% 공제)·2027-01-25 지급 예정, 파일 제출 완료 여부 미확인", "note": "예정·미확인이라 합계 제외"}], "operating": ["Gumroad 디지털상품", "Pinterest @airfryeronabudget", "크몽 기그", "Outlier", "당근카페", "블로그·브랜드커넥트", "앱테크·이벤트", "공모전"], "pending": [{"name": "Alignerr Korean AI Search", "count": 1, "status": "제출 완료·기회 대기", "date": "2026-12-19", "source": "MEMORY.md"}, {"name": "Mercor 대체 지원", "count": 3, "status": "제출·연락 대기", "date": "2026-12-13", "source": "MEMORY.md"}, {"name": "크몽 신규 기그 (PPT·엑셀·상품등록)", "count": 3, "status": "승인 대기", "date": "2026-12-17", "source": "MEMORY.md"}, {"name": "커리어데이 합격 취업자료 프로젝트", "count": 1, "status": "신청 완료·선정 전", "date": "2026-12-20", "source": "MEMORY.md (건당 70,000원 표기, 선정 전이라 합계 제외)"}, {"name": "Twirl UGC", "count": 1, "status": "대기자 명단", "date": "2026-12-20", "source": "MEMORY.md"}, {"name": "Castik UGC", "count": 3, "status": "신청 제출", "date": "2026-12-20", "source": "MEMORY.md"}], "unknowns": ["Outlier 12/19 이후 누적액과 출금 여부", "크몽 34,000원 수수료 차감 후 실수령·정산 여부", "당근카페 누적 실현액", "SK증권 기자단 150,000원 제출 여부", "브랜드커넥트 12월 입금액 (2027-01-21 예정)", "젠다이브 파일 제출 완료 여부", "앱테크 당첨·입금액", "공모전 결과·상금", "Gumroad 2026-12-20 API 재조회 (timeout, 12/19 확인값 사용)"]};
+const fmt=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
+function render(d){
+ const rate=d.exchange_rate.krw_per_usd;
+ const krwOf=c=>c.amount_krw!=null?c.amount_krw:(c.amount_usd||0)*rate;
+ const total=d.channels.filter(c=>c.include_in_total).reduce((s,c)=>s+krwOf(c),0);
+ const max=Math.max(...d.channels.map(krwOf),1);
+ const knownCount=d.channels.filter(c=>c.include_in_total&&c.count).reduce((s,c)=>s+c.count,0);
+ const pendingCount=d.pending.reduce((s,p)=>s+p.count,0);
+ const tag=s=>`<span class="tag ${s=='확인'?'ok':s=='보고'?'rep':'unk'}">${s}</span>`;
+ document.getElementById('app').innerHTML=`
+ <h1>${d.title}</h1><div class="sub">${d.updated_at} 기준 · ${d.summary_note}</div>
+ <div class="card"><div class="sub">총 실현수익 (확인분만)</div><div class="big">${fmt(total)}</div>
+ <div class="usd">≈ $${(total/rate).toFixed(2)}</div>
+ <div class="meta">환율 1 USD = ${rate.toLocaleString()}원 · ${d.exchange_rate.as_of} · ${d.exchange_rate.source}<br>${d.exchange_rate.note}</div></div>
+ <div class="grid">
+  <div class="stat"><b>${knownCount}건 +α</b><span>확인된 실현 건수 (Outlier 건수 미확인)</span></div>
+  <div class="stat"><b>${d.channels.length}개</b><span>수익 레인</span></div>
+  <div class="stat"><b>${d.unwithdrawn.label}</b><span>미출금 적립</span></div>
+  <div class="stat"><b>${d.operating.length} / ${pendingCount}</b><span>운영 중 / 심사·대기 건</span></div>
+ </div>
+ <div class="card"><b>채널별 수익</b>
+ ${d.channels.map(c=>`<div class="row"><div class="rowtop"><div>${c.name}${tag(c.status)}</div><div class="amt">${c.amount_usd!=null?'$'+c.amount_usd.toFixed(2)+' · ':''}${fmt(krwOf(c))}${c.include_in_total?'':' (합계 제외)'}</div></div>
+ <div class="bar"><div class="fill ${c.include_in_total?'':'reported'}" style="width:${Math.max(krwOf(c)/max*100,krwOf(c)?2:0)}%"></div></div>
+ <div class="meta">${c.count_label} · ${c.date} · ${c.source}${c.note?'<br>'+c.note:''}</div></div>`).join('')}
+ </div>
+ <div class="card"><b>운영 중 (${d.operating.length})</b><ul>${d.operating.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <b>심사·대기 (${pendingCount}건)</b><ul>${d.pending.map(p=>`<li>${p.name} ${p.count}건 — ${p.status} (${p.date})</li>`).join('')}</ul></div>
+ <div class="card"><b>미확인으로 둔 것</b><ul>${d.unknowns.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="meta">미출금: ${d.unwithdrawn.source}</div></div>
+ <div class="foot">숫자는 메모리 기록과 확인된 출처만 사용했습니다. 보고·예정·미확인 금액은 총합에 넣지 않았습니다.</div>`;
+}
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>render(INLINE_DATA));
+</script></body></html>

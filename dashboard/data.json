@@ -1,0 +1,182 @@
+{
+  "updated_at": "2026-12-20",
+  "title": "우리 수익 대시보드",
+  "exchange_rate": {
+    "krw_per_usd": 1344.19,
+    "as_of": "2026-12-20 11:36 UTC",
+    "source": "Finnhub USD/KRW (browser.search finance, 2026-12-20 조회)",
+    "status": "확인",
+    "note": "data.json의 krw_per_usd를 바꾸면 환산이 다시 계산됨. 실제 환전액과 다를 수 있음"
+  },
+  "summary_note": "합계는 금액이 확인된 실현분만 포함. 보고·예정·미확인 금액은 합계에서 제외.",
+  "unwithdrawn": {
+    "amount_krw": null,
+    "label": "미확인",
+    "source": "Outlier 출금 여부·크몽 정산 여부 메모리 미기록",
+    "date": "2026-12-20",
+    "status": "미확인"
+  },
+  "channels": [
+    {
+      "name": "AI 트레이너 · Outlier",
+      "amount_usd": 55.05,
+      "amount_krw": null,
+      "count": null,
+      "count_label": "건수 미확인",
+      "include_in_total": true,
+      "status": "확인",
+      "date": "2026-12-17",
+      "source": "MEMORY.md / ai-trainer-platforms.md: Aether 누적 $55.05 확인 (12/19 추가 작업분 금액 미확인이라 제외)",
+      "note": "12/19 Live Voice 작업 완료했으나 금액 이전과 같다고만 기록, 누적 미확인"
+    },
+    {
+      "name": "숏폼대행 · 외주 (크몽)",
+      "amount_usd": null,
+      "amount_krw": 34000,
+      "count": 1,
+      "count_label": "1건",
+      "include_in_total": true,
+      "status": "확인",
+      "date": "2026-12-01",
+      "source": "MEMORY.md: 크몽 첫 주문 식전영상 DELUXE 34,000원 거래 완료·리뷰",
+      "note": "주문 금액 기준. 수수료 차감 후 실수령 미확인"
+    },
+    {
+      "name": "당근카페",
+      "amount_usd": null,
+      "amount_krw": 50000,
+      "count": null,
+      "count_label": "월 단위 보고",
+      "include_in_total": false,
+      "status": "보고",
+      "date": "2026-12-10",
+      "source": "MEMORY.md: 사용자 보고 매달 최소 5만원, 28일 사이클·상한 20만원",
+      "note": "월 최소 보고액. 누적 실현액 미확인이라 합계 제외, 막대는 빗금 표시"
+    },
+    {
+      "name": "디지털상품스토어 · Gumroad",
+      "amount_usd": 0,
+      "amount_krw": null,
+      "count": 0,
+      "count_label": "판매 0건",
+      "include_in_total": true,
+      "status": "확인",
+      "date": "2026-12-19",
+      "source": "MEMORY.md: Gumroad 상품 22개, 판매 0건·수익 $0 (12/20 무료 PDF 5종 추가 등록). 2026-12-20 API 재조회는 timeout으로 실패",
+      "note": "Pinterest 최근 7일 노출 1,122·외부 클릭 3·저장 4 (2026-12-19 확인, 수익 아님)"
+    },
+    {
+      "name": "블로그 원고료 · 브랜드커넥트",
+      "amount_usd": null,
+      "amount_krw": 0,
+      "count": 0,
+      "count_label": "확정 0건",
+      "include_in_total": true,
+      "status": "미확인",
+      "date": "2026-12-20",
+      "source": "MEMORY.md: SK증권 기자단 원고료 150,000원이나 제출 여부 미확인이라 제외. 브랜드커넥트 12월 건 2027-01-21 입금, 금액 미확인",
+      "note": "150,000원은 합계에 넣지 않음"
+    },
+    {
+      "name": "앱테크 · 이벤트",
+      "amount_usd": null,
+      "amount_krw": 0,
+      "count": 0,
+      "count_label": "확정 수익 0건",
+      "include_in_total": true,
+      "status": "미확인",
+      "date": "2026-12-19",
+      "source": "MEMORY.md: 무한신청 누적 626건 보고(중복 검증 필요), 당첨·입금액 미확인",
+      "note": "신청 건수는 수익이 아님"
+    },
+    {
+      "name": "공모전",
+      "amount_usd": null,
+      "amount_krw": 0,
+      "count": 0,
+      "count_label": "상금 확정 0건",
+      "include_in_total": true,
+      "status": "미확인",
+      "date": "2026-12-19",
+      "source": "MEMORY.md: AI 불씨 트랙1·2, 부산 평생교육 제출 완료. 결과·상금 미확정",
+      "note": ""
+    },
+    {
+      "name": "기타 예정 · 젠다이브",
+      "amount_usd": null,
+      "amount_krw": 25000,
+      "count": null,
+      "count_label": "예정 1건",
+      "include_in_total": false,
+      "status": "미확인",
+      "date": "2027-01-25",
+      "source": "MEMORY.md: 25,000원(3.3% 공제)·2027-01-25 지급 예정, 파일 제출 완료 여부 미확인",
+      "note": "예정·미확인이라 합계 제외"
+    }
+  ],
+  "operating": [
+    "Gumroad 디지털상품",
+    "Pinterest @airfryeronabudget",
+    "크몽 기그",
+    "Outlier",
+    "당근카페",
+    "블로그·브랜드커넥트",
+    "앱테크·이벤트",
+    "공모전"
+  ],
+  "pending": [
+    {
+      "name": "Alignerr Korean AI Search",
+      "count": 1,
+      "status": "제출 완료·기회 대기",
+      "date": "2026-12-19",
+      "source": "MEMORY.md"
+    },
+    {
+      "name": "Mercor 대체 지원",
+      "count": 3,
+      "status": "제출·연락 대기",
+      "date": "2026-12-13",
+      "source": "MEMORY.md"
+    },
+    {
+      "name": "크몽 신규 기그 (PPT·엑셀·상품등록)",
+      "count": 3,
+      "status": "승인 대기",
+      "date": "2026-12-17",
+      "source": "MEMORY.md"
+    },
+    {
+      "name": "커리어데이 합격 취업자료 프로젝트",
+      "count": 1,
+      "status": "신청 완료·선정 전",
+      "date": "2026-12-20",
+      "source": "MEMORY.md (건당 70,000원 표기, 선정 전이라 합계 제외)"
+    },
+    {
+      "name": "Twirl UGC",
+      "count": 1,
+      "status": "대기자 명단",
+      "date": "2026-12-20",
+      "source": "MEMORY.md"
+    },
+    {
+      "name": "Castik UGC",
+      "count": 3,
+      "status": "신청 제출",
+      "date": "2026-12-20",
+      "source": "MEMORY.md"
+    }
+  ],
+  "unknowns": [
+    "Outlier 12/19 이후 누적액과 출금 여부",
+    "크몽 34,000원 수수료 차감 후 실수령·정산 여부",
+    "당근카페 누적 실현액",
+    "SK증권 기자단 150,000원 제출 여부",
+    "브랜드커넥트 12월 입금액 (2027-01-21 예정)",
+    "젠다이브 파일 제출 완료 여부",
+    "앱테크 당첨·입금액",
+    "공모전 결과·상금",
+    "Gumroad 2026-12-20 API 재조회 (timeout, 12/19 확인값 사용)"
+  ]
+}
