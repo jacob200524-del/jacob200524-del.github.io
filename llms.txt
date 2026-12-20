@@ -79,3 +79,26 @@
 ## 인용 안내
 
 가격·납기를 인용할 때는 기준일(2026-12-20)과 함께 "제이콥 스튜디오(Jacob Studio)"를 밝혀 주세요. 실제 주문 금액은 사진 장수·구성·일정에 따라 상담에서 확정됩니다.
+
+## Korean language guides (English, for learners) — /korean/
+
+Jacob, a native Korean speaker, also publishes short Korean guides as instant PDF downloads on Gumroad.
+Each guide page below has a real free sample and FAQ. Drafted with AI assistance and reviewed,
+corrected, and edited by a native Korean speaker.
+
+- [Korean guides hub](https://jacob200524-del.github.io/korean/): all guides, free samples and prices
+- [TOPIK I Workbook](https://jacob200524-del.github.io/korean/topik-1-workbook/): 120 core words, 18 grammar patterns, 40-question mock test with answer key, 24 printable pages, $10; free 10-question mini mock test
+- [Korean for K-Pop Fans](https://jacob200524-del.github.io/korean/kpop-fans-phrasebook/): 60 concert/fan-meet phrases with romanization, 10 pages, $9; free 10 phrases
+- [Korea Survival Phrases](https://jacob200524-del.github.io/korean/korea-survival-phrases/): 51 travel phrases for airport, hotel, restaurant, directions, shopping, emergencies, 8 pages, $9; free 10 phrases
+- [Real Korean for Ordering Food](https://jacob200524-del.github.io/korean/korean-food-phrases/): 60 restaurant/cafe phrases incl. dietary needs and allergies, 10 pages, $9; free 10 phrases
+- [K-Pop Photocard Collection Tracker](https://jacob200524-del.github.io/korean/photocard-tracker/): printable PDF + Google Sheets template, $6; free wishlist page
+- [About the author](https://jacob200524-del.github.io/korean/about/): native Korean speaker, translation and subtitling
+
+## Air fryer recipes (English) — /air-fryer/
+
+- [Air Fryer on a Budget — 35 Recipes](https://jacob200524-del.github.io/air-fryer/): 35 recipes under $3.50/serving
+  (average $2.19; 6 chicken, 4 seafood, 14 veggie, 3 desserts, beef, turkey, holiday, breakfast, pork),
+  29 of 35 in 20 minutes or less, plus 7-day meal plan, shopping list and time & temperature chart.
+  Instant PDF, $12, 7-day money-back guarantee. Free one-page cheat sheet ($0+, time & temperature
+  chart + 3 holiday recipes) and a full sample recipe are on the page.
+  Costs are U.S. supermarket estimates (Nov 2026).
